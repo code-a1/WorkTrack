@@ -1,0 +1,241 @@
+package com.example.worktrack.ui.report
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowLeft
+import androidx.compose.material.icons.automirrored.filled.ArrowRight
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.QueryStats
+import androidx.compose.material.icons.filled.Receipt
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.example.worktrack.AppCommonsUtils
+import com.example.worktrack.AppTopBar
+import com.example.worktrack.R
+import com.example.worktrack.ui.home.TrackListItem
+import com.example.worktrack.ui.navigation.Home
+import com.example.worktrack.ui.navigation.Track
+import java.time.LocalDate
+import java.time.Month
+import java.time.temporal.TemporalAdjusters
+
+@Composable
+fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+    Box {
+        Scaffold(
+            modifier = modifier,
+            bottomBar = {
+                Box {
+                    NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
+                        NavigationBarItem(
+                            selected = false,
+                            onClick = {
+                                navController.navigate(route = Home)
+                            },
+                            icon = {
+                                Icon(
+                                    Icons.Default.Home,
+                                    contentDescription = stringResource(R.string.home)
+                                )
+                            },
+                            label = { Text(text = stringResource(R.string.home)) }
+                        )
+                        NavigationBarItem(
+                            selected = true,
+                            onClick = {},
+                            icon = {
+                                Icon(
+                                    Icons.Default.QueryStats,
+                                    contentDescription = stringResource(R.string.report)
+                                )
+                            },
+                            label = { Text(text = stringResource(R.string.report)) }
+                        )
+                    }
+                }
+            },
+            topBar = {
+                AppTopBar()
+            }
+        ) { contentPadding ->
+            ReportScreenContent(Modifier.padding(contentPadding), onClickTrackID = { id ->
+                navController.navigate(Track(id))
+            })
+        }
+    }
+}
+
+@Composable
+@Preview
+fun ReportScreenPreview() {
+    ReportScreen(Modifier, rememberNavController())
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun ReportScreenContent(
+    modifier: Modifier = Modifier,
+    reportViewModel: ReportViewModel = viewModel(factory = ReportViewModel.Factory),
+    onClickTrackID: (Int) -> Unit
+) {
+    val selectedDate = reportViewModel.selectedDate.collectAsState().value
+
+    val fistDayOfMonth = selectedDate.with(TemporalAdjusters.firstDayOfMonth()).toEpochDay()
+    val lastDayOfMonth = selectedDate.with(TemporalAdjusters.lastDayOfMonth()).toEpochDay()
+    val monthName = AppCommonsUtils.getMonthName(
+        month = selectedDate.month,
+        context = LocalContext.current
+    )
+    val year = selectedDate.year
+
+    val trackSummary =
+        reportViewModel.getTrackSummary(fistDayOfMonth, lastDayOfMonth).collectAsState()
+    val total = reportViewModel.getTotalPaymentFlow(fistDayOfMonth, lastDayOfMonth)
+        .collectAsStateWithLifecycle()
+    val totalTime =
+        reportViewModel.getTotalTimeFlow(fistDayOfMonth, lastDayOfMonth).collectAsState()
+
+    val workMap =
+        reportViewModel.getTotalDailyPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
+    val dailyMaxPayment =
+        reportViewModel.getDailyMaxPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
+
+    val monthTracks = remember(fistDayOfMonth, lastDayOfMonth) {
+        reportViewModel.getTracksBetweenDates(fistDayOfMonth, lastDayOfMonth)
+    }.collectAsState()
+
+    Box(modifier = modifier.fillMaxWidth()) {
+        Column {
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface)
+            ) {
+                IconButton(onClick = {
+                    reportViewModel.setSelectedDate(selectedDate.minusMonths(1))
+                }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowLeft,
+                        contentDescription = stringResource(R.string.previous)
+                    )
+                }
+                Text(
+                    text = "$monthName $year",
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                    modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
+                )
+                IconButton(
+                    onClick = {
+                        if (selectedDate.month != LocalDate.now().month || selectedDate.year != LocalDate.now().year) {
+                            reportViewModel.setSelectedDate(selectedDate.plusMonths(1))
+                        }
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowRight,
+                        contentDescription = stringResource(R.string.next),
+                    )
+                }
+            }
+            HorizontalDivider()
+            if (monthTracks.value.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.no_tracks_in_this_month),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(16.dp)
+                )
+            } else {
+                LazyColumn(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    item {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            EarningsPieChart(
+                                trackSummary = trackSummary.value,
+                                total = total.value,
+                                totalTime = totalTime.value
+                            )
+                        }
+                    }
+                    item {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.BarChart,
+                                contentDescription = stringResource(R.string.chart),
+                            )
+                            Text(
+                                text = stringResource(R.string.daily_work_distribution),
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        }
+                    }
+                    item {
+                        EarningsBarChart(
+                            dayToWorksMap = workMap.value,
+                            maxDailyPayment = dailyMaxPayment.value,
+                            selectedDate = selectedDate
+                        )
+                    }
+
+                    item {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Receipt,
+                                contentDescription = stringResource(R.string.recordings),
+                            )
+                            Text(
+                                text = stringResource(R.string.monthly_recordings),
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        }
+                    }
+                    items(monthTracks.value) { track ->
+                        TrackListItem(track = track, onClick = { onClickTrackID(track.id) })
+                    }
+                }
+            }
+        }
+    }
+}
+
