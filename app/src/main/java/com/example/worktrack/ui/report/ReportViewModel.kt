@@ -79,18 +79,17 @@ class ReportViewModel(
 
     fun getTotalDailyPayment(startDate: Long, endDate: Long): StateFlow<Map<Long, List<Pair<Work, Float>>>> {
         val map = MutableStateFlow<Map<Long, List<Pair<Work, Float>>>>(mutableMapOf())
+        val tempMap = mutableMapOf<Long, List<Pair<Work, Float>>>()
         viewModelScope.launch {
             val works = worksRepository.getAllWorksSync()
             works.forEach{
-                val newMap = map.value.toMutableMap()
                 for (date in startDate..endDate) {
                     tracksRepository.getTotalDailyPayment(it.id, date)
                     if (tracksRepository.getTotalDailyPayment(it.id, date) == 0f) continue
-                    newMap[date] = map.value[date]?.plus(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date))) ?: listOf(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date)))
+                    tempMap[date] = map.value[date]?.plus(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date))) ?: listOf(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date)))
                 }
-                map.value = newMap.toMap()
             }
-            map.value = map.value
+            map.value = tempMap
         }
         return map
     }
