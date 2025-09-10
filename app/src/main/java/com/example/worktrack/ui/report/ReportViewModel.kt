@@ -97,7 +97,7 @@ class ReportViewModel(
     fun getTracksBetweenDates(startDate: Long, endDate: Long) = tracksRepository.getTracksWithWorkBetweenDates(startDate, endDate).stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
-        initialValue = emptyList()
+        initialValue = null
     )
 
     companion object {
