@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.worktrack"
+    namespace = "com.codea1.worktrack"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.worktrack"
+        applicationId = "com.codea1.worktrack"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
