@@ -2,11 +2,7 @@ package com.codea1.worktrack.ui.home
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.codea1.worktrack.WorkTrackApplication
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
@@ -19,8 +15,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val workRepository: WorksRepository,
-    private val trackRepository: TracksRepository
+    workRepository: WorksRepository,
+    trackRepository: TracksRepository
 ) : ViewModel() {
     val works: StateFlow<List<Work>?> = workRepository.getAllWorks().stateIn(
         scope = viewModelScope,

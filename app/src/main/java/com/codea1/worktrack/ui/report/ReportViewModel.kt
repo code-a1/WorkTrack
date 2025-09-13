@@ -1,12 +1,7 @@
 package com.codea1.worktrack.ui.report
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.codea1.worktrack.WorkTrackApplication
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
