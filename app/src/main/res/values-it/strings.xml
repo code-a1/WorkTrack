@@ -59,4 +59,8 @@
     <string name="no_works_to_display">Nessun lavoro da visualizzare</string>
     <string name="latest_recordings">Ultime registrazioni</string>
     <string name="no_recordings_to_display">Nessuna registrazione da visualizzare</string>
+    <string name="settings">Impostazioni</string>
+    <string name="crashlytics_setting_description">Aiutaci a migliorare l\'app abilitando l\'invio di segnalazioni anonime di crash a Firebase Crashlytics.\nTieni presente che abilitando questa opzione verranno inviati anche tutti i rapporti non inviati relativi a crash precedenti.</string>
+    <string name="crashlytics_option_title">Invia rapporti sugli arresti anomali</string>
+    <string name="general_settings_section">Impostazioni generali</string>
 </resources>

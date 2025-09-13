@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -50,6 +51,7 @@ import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
 import com.codea1.worktrack.ui.home.TrackListItem
 import com.codea1.worktrack.ui.navigation.Home
+import com.codea1.worktrack.ui.navigation.Settings
 import com.codea1.worktrack.ui.navigation.Track
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -85,6 +87,19 @@ fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController
                                 )
                             },
                             label = { Text(text = stringResource(R.string.report)) }
+                        )
+                        NavigationBarItem(
+                            selected = false,
+                            onClick = {
+                                navController.navigate(route = Settings)
+                            },
+                            icon = {
+                                Icon(
+                                    Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.settings)
+                                )
+                            },
+                            label = { Text(text = stringResource(R.string.settings)) }
                         )
                     }
                 }

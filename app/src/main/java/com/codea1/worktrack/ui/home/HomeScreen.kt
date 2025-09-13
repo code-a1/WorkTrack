@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.filled.QueryStats
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButtonMenu
@@ -61,6 +62,7 @@ import com.codea1.worktrack.data.TrackWithWork
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.ui.navigation.New
 import com.codea1.worktrack.ui.navigation.Report
+import com.codea1.worktrack.ui.navigation.Settings
 import com.codea1.worktrack.ui.navigation.Track
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -109,6 +111,19 @@ fun HomeScreen(
                                 )
                             },
                             label = { Text(text = stringResource(R.string.report)) }
+                        )
+                        NavigationBarItem(
+                            selected = false,
+                            onClick = {
+                                navController.navigate(route = Settings)
+                            },
+                            icon = {
+                                Icon(
+                                    Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.settings)
+                                )
+                            },
+                            label = { Text(text = stringResource(R.string.settings)) }
                         )
                     }
                 }
