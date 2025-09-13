@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.codea1.worktrack.AppCommonsUtils
 import com.codea1.worktrack.data.Work
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -82,6 +84,8 @@ fun EarningsBarChart(
     var selectedDay by remember { mutableIntStateOf(0) }
 
     val dailyMaxOffsetMap = remember { mutableStateMapOf<Int, Offset>() }
+
+    val context = LocalContext.current
 
     Canvas(
         modifier = modifier
@@ -254,7 +258,9 @@ fun EarningsBarChart(
 
             if (labelDisplayIndicator) {
                 val label = textMeasurer.measure(
-                    "${selectedDay + 1} ${selectedDate.month.name.take(3)} - ${
+                    "${selectedDay + 1} ${
+                        AppCommonsUtils.getMonthName(context, selectedDate.month).take(3)
+                    } - ${
                         String.format(
                             Locale.ROOT,
                             "%.2f",
