@@ -1,6 +1,8 @@
 package com.codea1.worktrack.data
 
-class WorksRepository(private val workDao: WorkDao) {
+import javax.inject.Inject
+
+class WorksRepository @Inject constructor(private val workDao: WorkDao) {
     suspend fun insertWork(work: Work) = workDao.insertWork(work)
 
     fun getAllWorks() = workDao.getAllWorks()

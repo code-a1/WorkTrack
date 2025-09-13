@@ -1,7 +1,9 @@
 package com.codea1.worktrack.ui.track
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +49,7 @@ import androidx.compose.material3.TimePickerState
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.getSelectedDate
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -57,10 +60,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.codea1.worktrack.R
@@ -70,15 +74,29 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Track(navController: NavHostController, selectedTrack: Track) {
-    val trackViewModel: TrackViewModel = viewModel(factory = TrackViewModel.Factory)
+fun Track(navController: NavHostController, selectedTrack: Track, trackViewModel: TrackViewModel = hiltViewModel()) {
+
+    val startTimePickerState = rememberTimePickerState(
+        initialHour = LocalTime.now().hour,
+        initialMinute = LocalTime.now().minute,
+        is24Hour = DateFormat.is24HourFormat(LocalContext.current)
+    )
+
+    val endTimePickerState = rememberTimePickerState(
+        initialHour = LocalTime.now().hour,
+        initialMinute = LocalTime.now().minute,
+        is24Hour = DateFormat.is24HourFormat(LocalContext.current)
+    )
 
     val selectedTrackID = selectedTrack.id
     if (selectedTrackID != null) {
-        trackViewModel.setCurrentTrack(selectedTrackID)
+        trackViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
     }
 
     var rememberOpenDialog by remember { mutableStateOf(false) }
@@ -164,8 +182,11 @@ fun Track(navController: NavHostController, selectedTrack: Track) {
                         modifier = Modifier.padding(end = 16.dp)
                     )
                     TimePickerInput(
-                        trackViewModel.startTimePickerState,
-                        trackViewModel.selectedStartTimeFormatted
+                        timePickerState = startTimePickerState,
+                        selectedStartTimeFormatted =  trackViewModel.formatTime(startTimePickerState.getSelectedTime(), DateFormat.is24HourFormat(LocalContext.current)),
+                        onConfirm =  {
+                            trackViewModel.setStartTime(startTimePickerState.hour, startTimePickerState.minute)
+                        }
                     ) {
                         Text(stringResource(R.string.start_time))
                     }
@@ -182,8 +203,11 @@ fun Track(navController: NavHostController, selectedTrack: Track) {
                         modifier = Modifier.padding(end = 16.dp)
                     )
                     TimePickerInput(
-                        trackViewModel.endTimePickerState,
-                        trackViewModel.selectedEndTimeFormatted
+                        timePickerState = endTimePickerState,
+                        selectedStartTimeFormatted =  trackViewModel.formatTime(endTimePickerState.getSelectedTime(), DateFormat.is24HourFormat(LocalContext.current)),
+                        onConfirm =  {
+                            trackViewModel.setEndTime(endTimePickerState.hour, endTimePickerState.minute)
+                        }
                     ) {
                         Text(stringResource(R.string.end_time))
                     }
@@ -212,7 +236,7 @@ fun Track(navController: NavHostController, selectedTrack: Track) {
                         )
                         if (workErrorMessage.value != null) {
                             Text(
-                                text = workErrorMessage.value ?: "",
+                                text = stringResource(workErrorMessage.value!!),
                                 color = MaterialTheme.colorScheme.error,
                                 modifier = Modifier
                                     .padding(top = 8.dp)
@@ -368,8 +392,9 @@ fun WorkPicker(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimePickerInput(
-    datePickerState: TimePickerState,
+    timePickerState: TimePickerState,
     selectedStartTimeFormatted: String,
+    onConfirm: () -> Unit,
     inputLabel: @Composable (() -> Unit)
 ) {
     var showTimePickerModal by remember { mutableStateOf(false) }
@@ -391,28 +416,45 @@ fun TimePickerInput(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(64.dp),
+                .height(64.dp)
+                .clickable { showTimePickerModal = !showTimePickerModal }
+        )
+
+        val tempTimePickerState = TimePickerState(
+            initialHour = timePickerState.hour,
+            initialMinute = timePickerState.minute,
+            is24Hour = timePickerState.is24hour
         )
 
         if (showTimePickerModal) {
             TimePickerModal(
-                datePickerState = datePickerState
-            ) {
-                showTimePickerModal = false
-            }
+                timePickerState = tempTimePickerState,
+                onDismiss = { showTimePickerModal = false },
+                onConfirm = {
+                    timePickerState.hour = tempTimePickerState.hour
+                    timePickerState.minute = tempTimePickerState.minute
+                    onConfirm()
+                    showTimePickerModal = false
+                }
+            )
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun TimePickerModal(datePickerState: TimePickerState, onDismiss: () -> Unit) {
+fun TimePickerModal(timePickerState: TimePickerState, onDismiss: () -> Unit, onConfirm: () -> Unit) {
 
     TimePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onConfirm) {
                 Text(stringResource(R.string.confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.close))
             }
         },
         title = {
@@ -423,7 +465,7 @@ fun TimePickerModal(datePickerState: TimePickerState, onDismiss: () -> Unit) {
         },
     ) {
         TimePicker(
-            state = datePickerState,
+            state = timePickerState,
             modifier = Modifier.padding(top = 16.dp)
         )
     }
@@ -470,7 +512,9 @@ fun DatePickerInput(
 
 class CurrentOrPreviousDates : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-        val currentTime = System.currentTimeMillis()
+        val now = LocalDateTime.now()
+        val zoneId = ZoneId.systemDefault()
+        val currentTime = now.atZone(zoneId).toInstant().toEpochMilli()
         return utcTimeMillis <= currentTime
     }
 }
@@ -505,6 +549,11 @@ fun DatePickerModal(
     ) {
         DatePicker(state = datePickerState)
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+fun TimePickerState.getSelectedTime(): LocalTime {
+    return LocalTime.of(hour, minute)
 }
 
 

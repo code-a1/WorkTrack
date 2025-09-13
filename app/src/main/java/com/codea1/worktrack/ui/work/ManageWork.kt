@@ -59,6 +59,7 @@ import androidx.graphics.shapes.CornerRounding
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.star
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.codea1.worktrack.R
@@ -70,9 +71,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ManageWork(navController: NavHostController, newWork: New) {
-
-    val manageWorkViewModel: ManageWorkViewModel = viewModel(factory = ManageWorkViewModel.Factory)
+fun ManageWork(
+    navController: NavHostController,
+    newWork: New,
+    manageWorkViewModel: ManageWorkViewModel = hiltViewModel()
+) {
 
     val workID = newWork.id
     if (workID != null) {
@@ -149,7 +152,7 @@ fun ManageWork(navController: NavHostController, newWork: New) {
                         supportingText = {
                             if (workNameError.value != null) {
                                 Text(
-                                    text = workNameError.value!!,
+                                    text = stringResource(workNameError.value!!),
                                     color = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.padding(bottom = 8.dp)
                                 )
@@ -220,7 +223,7 @@ fun ManageWork(navController: NavHostController, newWork: New) {
                         supportingText = {
                             if (hourlyRateError.value != null) {
                                 Text(
-                                    text = hourlyRateError.value!!,
+                                    text = stringResource(hourlyRateError.value!!),
                                     color = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.padding(bottom = 8.dp)
                                 )
@@ -261,7 +264,7 @@ fun ManageWork(navController: NavHostController, newWork: New) {
                 item {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = colorError.value!!,
+                            text = stringResource(colorError.value!!),
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier
                                 .align(Alignment.Center),
@@ -438,7 +441,7 @@ fun SingleColorPicker(
 fun ColorPickerPreview() {
     var selectedIndex by remember { mutableIntStateOf(-1) }
     ColorPicker(
-        colorList =  listOf(
+        colorList = listOf(
             Color(0xFFF44336),
             Color(0xFF2196F3),
             Color(0xFFFFEB3B),
@@ -446,7 +449,7 @@ fun ColorPickerPreview() {
             Color(0xFFFF9800),
             Color(0xFF4CAF50)
         ),
-        selectedIndex =  selectedIndex
+        selectedIndex = selectedIndex
     ) {
         selectedIndex = it
     }

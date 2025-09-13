@@ -1,5 +1,6 @@
 package com.codea1.worktrack.ui.work
 
+import android.content.Context
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.ui.graphics.Color
@@ -13,12 +14,17 @@ import com.codea1.worktrack.R
 import com.codea1.worktrack.WorkTrackApplication
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ManageWorkViewModel(private val workRepository: WorksRepository, private val getString: (Int) -> String): ViewModel() {
-
+@HiltViewModel
+class ManageWorkViewModel @Inject constructor(
+    private val workRepository: WorksRepository,
+) : ViewModel() {
     val workNameState = TextFieldState()
     val hourlyRateState = TextFieldState()
 
@@ -34,17 +40,17 @@ class ManageWorkViewModel(private val workRepository: WorksRepository, private v
     private var _selectedIndex = MutableStateFlow(-1)
     val selectedIndex: StateFlow<Int> = _selectedIndex
 
-    private var _workNameError = MutableStateFlow<String?>(null)
-    val workNameError: StateFlow<String?> = _workNameError
+    private var _workNameError = MutableStateFlow<Int?>(null)
+    val workNameError: StateFlow<Int?> = _workNameError
 
-    private var _hourlyRateError = MutableStateFlow<String?>(null)
-    val hourlyRateError: StateFlow<String?> = _hourlyRateError
+    private var _hourlyRateError = MutableStateFlow<Int?>(null)
+    val hourlyRateError: StateFlow<Int?> = _hourlyRateError
 
-    private var _colorError = MutableStateFlow<String?>(null)
-    val colorError: StateFlow<String?> = _colorError
+    private var _colorError = MutableStateFlow<Int?>(null)
+    val colorError: StateFlow<Int?> = _colorError
 
-    fun setSelectedIndex(newIndex: Int){
-        if(newIndex in -1..< colorList.size)
+    fun setSelectedIndex(newIndex: Int) {
+        if (newIndex in -1..<colorList.size)
             _selectedIndex.value = newIndex
     }
 
@@ -55,35 +61,39 @@ class ManageWorkViewModel(private val workRepository: WorksRepository, private v
 
         _workNameError.value = null
         _hourlyRateError.value = null
+        _colorError.value = null
 
-        if (workNameState.text.isBlank()){
-            _workNameError.value = getString(R.string.work_name_cannot_be_empty)
+        if (workNameState.text.isBlank()) {
+            _workNameError.value = R.string.work_name_cannot_be_empty
             ok = false
         }
 
         if ((!update && workRepository.getWorkByName(workName) != null) ||
-            (update && workRepository.getWorkByName(workName) != null && workRepository.getWorkByName(workName)?.id != id)) {
-            _workNameError.value = getString(R.string.work_name_already_exists)
+            (update && workRepository.getWorkByName(workName) != null && workRepository.getWorkByName(
+                workName
+            )?.id != id)
+        ) {
+            _workNameError.value = R.string.work_name_already_exists
             ok = false
         }
 
         val hourlyRate = hourlyRateState.text.toString().replace(',', '.').toFloatOrNull()
 
         if (hourlyRateState.text.isBlank()) {
-            _hourlyRateError.value = getString(R.string.hourly_rate_cannot_be_empty)
+            _hourlyRateError.value = R.string.hourly_rate_cannot_be_empty
             ok = false
         }
         if (hourlyRate == null || hourlyRate <= 0) {
-            _hourlyRateError.value = getString(R.string.hourly_rate_must_be_positive)
+            _hourlyRateError.value = R.string.hourly_rate_must_be_positive
             ok = false
 
         }
         if (_selectedIndex.value == -1) {
-            _colorError.value = getString(R.string.select_color)
+            _colorError.value = R.string.select_color
             ok = false
         }
 
-        if (ok){
+        if (ok) {
             if (id != null) {
                 val work = Work(
                     name = workName,
@@ -92,7 +102,7 @@ class ManageWorkViewModel(private val workRepository: WorksRepository, private v
                     id = id
                 )
                 workRepository.updateWork(work)
-            }else {
+            } else {
                 val work = Work(
                     name = workName,
                     hourlyRate = hourlyRate!!,
@@ -102,7 +112,7 @@ class ManageWorkViewModel(private val workRepository: WorksRepository, private v
                 workRepository.insertWork(work)
             }
             return true
-        }else {
+        } else {
             return false
         }
     }
@@ -120,20 +130,5 @@ class ManageWorkViewModel(private val workRepository: WorksRepository, private v
 
     suspend fun deleteWork(id: Int) {
         workRepository.deleteWorkByID(id)
-    }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as WorkTrackApplication
-
-                ManageWorkViewModel(
-                    workRepository = application.worksRepository,
-                    getString = {
-                        application.resources.getString(it)
-                    }
-                )
-            }
-        }
     }
 }

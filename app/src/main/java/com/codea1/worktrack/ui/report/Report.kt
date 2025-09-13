@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -110,7 +111,7 @@ fun ReportScreenPreview() {
 @Composable
 fun ReportScreenContent(
     modifier: Modifier = Modifier,
-    reportViewModel: ReportViewModel = viewModel(factory = ReportViewModel.Factory),
+    reportViewModel: ReportViewModel = hiltViewModel(),
     onClickTrackID: (Int) -> Unit
 ) {
     val selectedDate = reportViewModel.selectedDate.collectAsState().value

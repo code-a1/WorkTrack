@@ -53,7 +53,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
@@ -68,9 +68,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, navController: NavHostController) {
-
-    val homeViewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
+fun HomeScreen(modifier: Modifier = Modifier, navController: NavHostController,  homeViewModel: HomeViewModel = hiltViewModel()) {
     val works = homeViewModel.works.collectAsState()
     val fabMenuExpanded = homeViewModel.fabMenuExpanded.collectAsState()
 

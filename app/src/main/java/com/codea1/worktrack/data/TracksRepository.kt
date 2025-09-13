@@ -2,8 +2,9 @@ package com.codea1.worktrack.data
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-class TracksRepository(private val trackDao: TrackDao) {
+class TracksRepository @Inject constructor(private val trackDao: TrackDao) {
     suspend fun insertTrack(track: Track) = trackDao.insertTrack(track)
 
     fun getAllTracksWithWork(): Flow<List<TrackWithWork>> {

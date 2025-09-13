@@ -10,12 +10,15 @@ import com.codea1.worktrack.WorkTrackApplication
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
-class HomeViewModel(
+@HiltViewModel
+class HomeViewModel @Inject constructor(
     private val workRepository: WorksRepository,
     private val trackRepository: TracksRepository
 ) : ViewModel() {
@@ -45,7 +48,7 @@ class HomeViewModel(
     }
 
 
-    companion object {
+    /*companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
 
@@ -58,6 +61,6 @@ class HomeViewModel(
                 )
             }
         }
-    }
+    }*/
 
 }

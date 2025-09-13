@@ -10,15 +10,17 @@ import com.codea1.worktrack.WorkTrackApplication
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import javax.inject.Inject
 
-
-class ReportViewModel(
+@HiltViewModel
+class ReportViewModel @Inject constructor(
     private val tracksRepository: TracksRepository,
     private val worksRepository: WorksRepository
 ) : ViewModel() {
@@ -99,14 +101,4 @@ class ReportViewModel(
         started = SharingStarted.WhileSubscribed(5000L),
         initialValue = null
     )
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val app = this[APPLICATION_KEY] as WorkTrackApplication
-
-                ReportViewModel(app.trackRepository, app.worksRepository)
-            }
-        }
-    }
 }
