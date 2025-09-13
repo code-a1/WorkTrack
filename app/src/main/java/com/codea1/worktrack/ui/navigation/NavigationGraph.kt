@@ -68,5 +68,8 @@ fun AppNavHost(
             val track: Track = backStackEntry.toRoute()
             Track(navController, track)
         }
+        composable<Settings> {
+            SettingsScreen(modifier, navController)
+        }
     }
 }
