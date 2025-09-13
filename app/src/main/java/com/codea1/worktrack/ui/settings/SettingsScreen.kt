@@ -6,13 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -24,10 +22,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -39,7 +33,6 @@ import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
 import com.codea1.worktrack.ui.navigation.Home
 import com.codea1.worktrack.ui.navigation.Report
-import kotlin.jvm.Throws
 
 @Composable
 fun SettingsScreen(modifier: Modifier = Modifier, navController: NavHostController, settingsScreenViewModel: SettingsScreenViewModel = hiltViewModel()) {
@@ -94,8 +87,8 @@ fun SettingsScreen(modifier: Modifier = Modifier, navController: NavHostControll
     ) { contentPadding ->
         SettingsScreenContent(
             modifier = Modifier.padding(contentPadding),
-            isCrahlyticEnabled = settingsScreenViewModel.isCrashlyticsEnabled.collectAsState().value,
-            onCrashlyticChange = { enabled ->
+            isCrashlyticsEnabled = settingsScreenViewModel.isCrashlyticsEnabled.collectAsState().value,
+            onCrashlyticsChange = { enabled ->
                 settingsScreenViewModel.setCrashlyticsEnabled(enabled)
             }
         )
@@ -104,7 +97,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, navController: NavHostControll
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SettingsScreenContent(modifier: Modifier = Modifier, isCrahlyticEnabled: Boolean, onCrashlyticChange: (Boolean) -> Unit) {
+fun SettingsScreenContent(modifier: Modifier = Modifier, isCrashlyticsEnabled: Boolean, onCrashlyticsChange: (Boolean) -> Unit) {
     Box(
         modifier = modifier.fillMaxWidth()
     ){
@@ -134,8 +127,8 @@ fun SettingsScreenContent(modifier: Modifier = Modifier, isCrahlyticEnabled: Boo
                     }
 
                     Switch(
-                        checked = isCrahlyticEnabled,
-                        onCheckedChange = onCrashlyticChange,
+                        checked = isCrashlyticsEnabled,
+                        onCheckedChange = onCrashlyticsChange,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
@@ -148,7 +141,7 @@ fun SettingsScreenContent(modifier: Modifier = Modifier, isCrahlyticEnabled: Boo
 @Composable
 fun SettingsScreenPreview() {
     SettingsScreenContent(
-        isCrahlyticEnabled = true,
-        onCrashlyticChange = {}
+        isCrashlyticsEnabled = true,
+        onCrashlyticsChange = {}
     )
 }
