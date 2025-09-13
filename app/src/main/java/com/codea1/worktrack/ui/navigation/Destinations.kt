@@ -13,3 +13,6 @@ data object Home
 
 @Serializable
 data class Track(var id: Int? = null)
+
+@Serializable
+data object Settings
