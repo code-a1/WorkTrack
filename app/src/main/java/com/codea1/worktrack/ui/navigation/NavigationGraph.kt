@@ -25,13 +25,13 @@ fun AppNavHost(
     NavHost(
         navController,
         startDestination = startDestination,
-        enterTransition = { EnterTransition.None},
-        exitTransition = { ExitTransition.None}
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None }
     ) {
-        composable<Home>{
+        composable<Home> {
             HomeScreen(modifier, navController)
         }
-        composable<Report>{
+        composable<Report> {
             ReportScreen(modifier, navController)
         }
         composable<New>(
@@ -47,8 +47,7 @@ fun AppNavHost(
                     targetOffsetY = { it }
                 )
             }
-        ){
-            backStackEntry ->
+        ) { backStackEntry ->
             val new: New = backStackEntry.toRoute()
             ManageWork(navController, new)
         }
@@ -65,10 +64,9 @@ fun AppNavHost(
                     targetOffsetY = { it }
                 )
             }
-        ) {
-            backStackEntry ->
-                val track: Track = backStackEntry.toRoute()
-                Track(navController, track)
+        ) { backStackEntry ->
+            val track: Track = backStackEntry.toRoute()
+            Track(navController, track)
         }
     }
 }

@@ -68,7 +68,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, navController: NavHostController,  homeViewModel: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    homeViewModel: HomeViewModel = hiltViewModel()
+) {
     val works = homeViewModel.works.collectAsState()
     val fabMenuExpanded = homeViewModel.fabMenuExpanded.collectAsState()
 

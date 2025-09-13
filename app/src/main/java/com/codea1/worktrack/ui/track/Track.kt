@@ -80,7 +80,11 @@ import java.time.ZoneId
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Track(navController: NavHostController, selectedTrack: Track, trackViewModel: TrackViewModel = hiltViewModel()) {
+fun Track(
+    navController: NavHostController,
+    selectedTrack: Track,
+    trackViewModel: TrackViewModel = hiltViewModel()
+) {
 
     val startTimePickerState = rememberTimePickerState(
         initialHour = LocalTime.now().hour,
@@ -183,9 +187,15 @@ fun Track(navController: NavHostController, selectedTrack: Track, trackViewModel
                     )
                     TimePickerInput(
                         timePickerState = startTimePickerState,
-                        selectedStartTimeFormatted =  trackViewModel.formatTime(startTimePickerState.getSelectedTime(), DateFormat.is24HourFormat(LocalContext.current)),
-                        onConfirm =  {
-                            trackViewModel.setStartTime(startTimePickerState.hour, startTimePickerState.minute)
+                        selectedStartTimeFormatted = trackViewModel.formatTime(
+                            startTimePickerState.getSelectedTime(),
+                            DateFormat.is24HourFormat(LocalContext.current)
+                        ),
+                        onConfirm = {
+                            trackViewModel.setStartTime(
+                                startTimePickerState.hour,
+                                startTimePickerState.minute
+                            )
                         }
                     ) {
                         Text(stringResource(R.string.start_time))
@@ -204,9 +214,15 @@ fun Track(navController: NavHostController, selectedTrack: Track, trackViewModel
                     )
                     TimePickerInput(
                         timePickerState = endTimePickerState,
-                        selectedStartTimeFormatted =  trackViewModel.formatTime(endTimePickerState.getSelectedTime(), DateFormat.is24HourFormat(LocalContext.current)),
-                        onConfirm =  {
-                            trackViewModel.setEndTime(endTimePickerState.hour, endTimePickerState.minute)
+                        selectedStartTimeFormatted = trackViewModel.formatTime(
+                            endTimePickerState.getSelectedTime(),
+                            DateFormat.is24HourFormat(LocalContext.current)
+                        ),
+                        onConfirm = {
+                            trackViewModel.setEndTime(
+                                endTimePickerState.hour,
+                                endTimePickerState.minute
+                            )
                         }
                     ) {
                         Text(stringResource(R.string.end_time))
@@ -443,7 +459,11 @@ fun TimePickerInput(
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun TimePickerModal(timePickerState: TimePickerState, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+fun TimePickerModal(
+    timePickerState: TimePickerState,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
 
     TimePickerDialog(
         onDismissRequest = onDismiss,

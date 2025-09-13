@@ -163,7 +163,7 @@ fun EarningsBarChart(
             )
         }
 
-        for (i in firstEpochDay..< firstEpochDay + days) {
+        for (i in firstEpochDay..<firstEpochDay + days) {
             for (work in dayToWorksMap[i] ?: emptyList()) {
                 if (work.second > 0) {
                     var offset = 0f

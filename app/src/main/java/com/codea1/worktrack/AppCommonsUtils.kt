@@ -6,7 +6,7 @@ import java.time.Month
 class AppCommonsUtils {
     companion object {
         fun getMonthName(context: Context, month: Month): String {
-            return when (month){
+            return when (month) {
                 Month.JANUARY -> context.getString(R.string.january)
                 Month.FEBRUARY -> context.getString(R.string.february)
                 Month.MARCH -> context.getString(R.string.march)

@@ -181,7 +181,7 @@ fun ReportScreenContent(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.fillMaxSize()
-                ){
+                ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {

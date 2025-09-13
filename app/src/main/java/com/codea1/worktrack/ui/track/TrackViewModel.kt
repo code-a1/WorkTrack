@@ -46,7 +46,7 @@ class TrackViewModel @Inject constructor(
     suspend fun saveTrack(): Boolean {
         val startTimeValue = startTime
         val endTimeValue = endTime
-        if(startTimeValue != null && endTimeValue != null) {
+        if (startTimeValue != null && endTimeValue != null) {
             _workErrorMessage.value = null
             val date = _selectedLocalDate.value.toEpochDay()
             val description = descriptionTextFieldState.text.toString().ifBlank { null }
@@ -68,7 +68,7 @@ class TrackViewModel @Inject constructor(
                 )
             )
             return true
-        }else{
+        } else {
             return false
         }
     }
@@ -113,7 +113,7 @@ class TrackViewModel @Inject constructor(
                 )
             )
             return true
-        }else{
+        } else {
             return false
         }
     }
@@ -135,7 +135,11 @@ class TrackViewModel @Inject constructor(
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
-    fun setCurrentTrack(id: Int, startTimePickerState: TimePickerState, endTimePickerState: TimePickerState) {
+    fun setCurrentTrack(
+        id: Int,
+        startTimePickerState: TimePickerState,
+        endTimePickerState: TimePickerState
+    ) {
         viewModelScope.launch {
             val track = tracksRepository.getTrackByID(id)
             if (track != null) {

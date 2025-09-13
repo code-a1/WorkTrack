@@ -56,11 +56,12 @@ class ReportViewModel @Inject constructor(
     }
 
     fun getTotalPaymentFlow(startDate: Long, endDate: Long): StateFlow<Float> {
-        return tracksRepository.getTotalPaymentFlow(startDate = startDate, endDate = endDate).stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = 0f
-        )
+        return tracksRepository.getTotalPaymentFlow(startDate = startDate, endDate = endDate)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = 0f
+            )
     }
 
     fun getTotalTimeFlow(startDate: Long, endDate: Long): StateFlow<Int> {
@@ -72,23 +73,32 @@ class ReportViewModel @Inject constructor(
     }
 
     fun getDailyMaxPayment(startDate: Long, endDate: Long): StateFlow<Float> {
-        return tracksRepository.getDailyMaxPayment(startDate = startDate, endDate = endDate).stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = 0f
-        )
+        return tracksRepository.getDailyMaxPayment(startDate = startDate, endDate = endDate)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = 0f
+            )
     }
 
-    fun getTotalDailyPayment(startDate: Long, endDate: Long): StateFlow<Map<Long, List<Pair<Work, Float>>>> {
+    fun getTotalDailyPayment(
+        startDate: Long,
+        endDate: Long
+    ): StateFlow<Map<Long, List<Pair<Work, Float>>>> {
         val map = MutableStateFlow<Map<Long, List<Pair<Work, Float>>>>(mutableMapOf())
         val tempMap = mutableMapOf<Long, List<Pair<Work, Float>>>()
         viewModelScope.launch {
             val works = worksRepository.getAllWorksSync()
-            works.forEach{
+            works.forEach {
                 for (date in startDate..endDate) {
                     tracksRepository.getTotalDailyPayment(it.id, date)
                     if (tracksRepository.getTotalDailyPayment(it.id, date) == 0f) continue
-                    tempMap[date] = map.value[date]?.plus(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date))) ?: listOf(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date)))
+                    tempMap[date] = map.value[date]?.plus(
+                        Pair(
+                            it,
+                            tracksRepository.getTotalDailyPayment(it.id, date)
+                        )
+                    ) ?: listOf(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date)))
                 }
             }
             map.value = tempMap
@@ -96,9 +106,10 @@ class ReportViewModel @Inject constructor(
         return map
     }
 
-    fun getTracksBetweenDates(startDate: Long, endDate: Long) = tracksRepository.getTracksWithWorkBetweenDates(startDate, endDate).stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000L),
-        initialValue = null
-    )
+    fun getTracksBetweenDates(startDate: Long, endDate: Long) =
+        tracksRepository.getTracksWithWorkBetweenDates(startDate, endDate).stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = null
+        )
 }

@@ -7,4 +7,4 @@ import com.codea1.worktrack.data.WorksRepository
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class WorkTrackApplication: Application()
+class WorkTrackApplication : Application()

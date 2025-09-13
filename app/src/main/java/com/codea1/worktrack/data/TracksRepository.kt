@@ -57,17 +57,23 @@ class TracksRepository @Inject constructor(private val trackDao: TrackDao) {
 
     suspend fun updateTrack(track: Track) = trackDao.updateTrack(track)
 
-    suspend fun deleteTrackByID(id:Int) = trackDao.deleteTrackByID(id)
+    suspend fun deleteTrackByID(id: Int) = trackDao.deleteTrackByID(id)
 
-    suspend fun getTrackSummary(startDate: Long, endDate: Long) = trackDao.getTrackSummary(startDate, endDate)
+    suspend fun getTrackSummary(startDate: Long, endDate: Long) =
+        trackDao.getTrackSummary(startDate, endDate)
 
-    suspend fun getTotalPayment(startDate: Long, endDate: Long) = trackDao.getTotalPayment(startDate, endDate)
+    suspend fun getTotalPayment(startDate: Long, endDate: Long) =
+        trackDao.getTotalPayment(startDate, endDate)
 
-    fun getTotalPaymentFlow (startDate: Long, endDate: Long) = trackDao.getTotalPaymentFlow(startDate, endDate)
+    fun getTotalPaymentFlow(startDate: Long, endDate: Long) =
+        trackDao.getTotalPaymentFlow(startDate, endDate)
 
-    fun getTotalTimeFlow(startDate: Long, endDate: Long) = trackDao.getTotalTimeFlow(startDate, endDate)
+    fun getTotalTimeFlow(startDate: Long, endDate: Long) =
+        trackDao.getTotalTimeFlow(startDate, endDate)
 
-    fun getDailyMaxPayment(startDate: Long, endDate: Long) = trackDao.getDailyMaxPayment(startDate, endDate)
+    fun getDailyMaxPayment(startDate: Long, endDate: Long) =
+        trackDao.getDailyMaxPayment(startDate, endDate)
 
-    suspend fun getTotalDailyPayment(wID: Int, date: Long) = trackDao.getTotalDailyPayment(wID, date)
+    suspend fun getTotalDailyPayment(wID: Int, date: Long) =
+        trackDao.getTotalDailyPayment(wID, date)
 }
