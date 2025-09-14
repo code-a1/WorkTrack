@@ -63,4 +63,9 @@
     <string name="crashlytics_setting_description">Aiutaci a migliorare l\'app abilitando l\'invio di segnalazioni anonime di crash a Firebase Crashlytics.\nTieni presente che abilitando questa opzione verranno inviati anche tutti i rapporti non inviati relativi a crash precedenti.</string>
     <string name="crashlytics_option_title">Invia rapporti sugli arresti anomali</string>
     <string name="general_settings_section">Impostazioni generali</string>
+    <string name="view_the_project_on_github_title">Visualizza il progetto su GitHub</string>
+    <string name="view_the_project_on_github_description">Visualizza il codice sorgente del progetto e, se ti va, lascia una stella per supportarci!</string>
+    <string name="default_work_title">Lavoro predefinito</string>
+    <string name="default_work_description">Seleziona il lavoro predefinito da utilizzare quando vengono create nuove registrazioni</string>
+    <string name="other_settings_section">Altro</string>
 </resources>

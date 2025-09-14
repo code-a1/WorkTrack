@@ -73,6 +73,7 @@ import com.codea1.worktrack.ui.navigation.Track
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -101,12 +102,14 @@ fun Track(
     val selectedTrackID = selectedTrack.id
     if (selectedTrackID != null) {
         trackViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
+    }else{
+        trackViewModel.loadDefaultWork()
     }
 
     var rememberOpenDialog by remember { mutableStateOf(false) }
 
     val selectedLocalDate = trackViewModel.selectedLocalDate.collectAsState()
-    val works = trackViewModel.getWorks().collectAsState()
+    val works = trackViewModel.works.collectAsState()
     val selectedWork = trackViewModel.selectedWork.collectAsState()
     val workErrorMessage = trackViewModel.workErrorMessage.collectAsState()
 
@@ -532,10 +535,9 @@ fun DatePickerInput(
 
 class CurrentOrPreviousDates : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-        val now = LocalDateTime.now()
-        val zoneId = ZoneId.systemDefault()
-        val currentTime = now.atZone(zoneId).toInstant().toEpochMilli()
-        return utcTimeMillis <= currentTime
+        val today = LocalDate.now()
+        val selectedDate = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneId.systemDefault()).toLocalDate()
+        return !selectedDate.isAfter(today)
     }
 }
 

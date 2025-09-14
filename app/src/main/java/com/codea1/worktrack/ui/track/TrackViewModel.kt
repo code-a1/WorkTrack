@@ -7,6 +7,7 @@ import androidx.compose.material3.TimePickerState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codea1.worktrack.R
+import com.codea1.worktrack.data.SettingsRepository
 import com.codea1.worktrack.data.Track
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
@@ -27,6 +28,7 @@ class TrackViewModel @Inject constructor(
     private val tracksRepository: TracksRepository,
     private val worksRepository: WorksRepository,
     private val dateFormatter: DateTimeFormatter,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private var _selectedLocalDate = MutableStateFlow(LocalDate.now())
@@ -34,6 +36,13 @@ class TrackViewModel @Inject constructor(
 
     private var _selectedWork = MutableStateFlow<Work?>(null)
     val selectedWork: StateFlow<Work?> = _selectedWork
+
+    fun loadDefaultWork() {
+        viewModelScope.launch {
+            val defaultWork = settingsRepository.getDefaultWorkSync()
+            _selectedWork.value = defaultWork
+        }
+    }
 
     private var _workErrorMessage = MutableStateFlow<Int?>(null)
     val workErrorMessage: StateFlow<Int?> = _workErrorMessage
@@ -126,13 +135,12 @@ class TrackViewModel @Inject constructor(
         _selectedLocalDate.value = date
     }
 
-    fun getWorks(): StateFlow<List<Work>> {
-        return worksRepository.getAllWorks().stateIn(
+    val works: StateFlow<List<Work>> =
+        worksRepository.getAllWorks().stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000L),
             initialValue = emptyList()
         )
-    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     fun setCurrentTrack(

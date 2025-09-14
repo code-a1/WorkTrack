@@ -63,4 +63,9 @@
     <string name="crashlytics_setting_description">Help us improve the app by enabling anonymous crash reports to be sent to Firebase Crashlytics. Please note that enabling this option will also send all unsent reports for previous crashes.</string>
     <string name="crashlytics_option_title">Send crash reports</string>
     <string name="general_settings_section">General settings</string>
+    <string name="view_the_project_on_github_title">View the project on GitHub</string>
+    <string name="view_the_project_on_github_description">View the project\'s source code and, if you like, leave a star to support us!</string>
+    <string name="default_work_title">Default work</string>
+    <string name="default_work_description">Select the default work to be used when creating new recordings</string>
+    <string name="other_settings_section">Other</string>
 </resources>
