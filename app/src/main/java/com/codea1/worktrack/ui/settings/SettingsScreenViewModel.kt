@@ -18,7 +18,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SettingsScreenViewModel @Inject constructor(
-    private val worksRepository: WorksRepository,
+    worksRepository: WorksRepository,
     private val settingsRepository: SettingsRepository
 ) :
     ViewModel() {
