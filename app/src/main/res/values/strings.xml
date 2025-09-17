@@ -68,4 +68,10 @@
     <string name="default_work_title">Default work</string>
     <string name="default_work_description">Select the default work to be used when creating new recordings</string>
     <string name="other_settings_section">Other</string>
+    <string name="english" translatable="false">English</string>
+    <string name="italiano" translatable="false">Italiano</string>
+    <string name="system_default">System Default</string>
+    <string name="select_a_language">Select a language</string>
+    <string name="app_language">App language</string>
+    <string name="choose_a_specific_language_for_the_app">Choose a specific language for the app</string>
 </resources>
