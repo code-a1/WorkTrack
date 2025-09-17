@@ -279,7 +279,7 @@ fun HomeScreenContent(
                             Text(text = elem.name)
                         },
                         supportingContent = {
-                            Text(text = elem.hourlyRate.toString() + " €/h")
+                            Text(text = String.format(Locale.ROOT, "%.2f €/h", elem.hourlyRate))
                         },
                         modifier = Modifier
                             .clickable(
