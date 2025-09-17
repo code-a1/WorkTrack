@@ -1,5 +1,7 @@
 package com.codea1.worktrack.ui.settings
 
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codea1.worktrack.data.SettingsRepository
@@ -37,17 +39,28 @@ class SettingsScreenViewModel @Inject constructor(
         _isCrashlyticsEnabled.value = firebaseInstance.isCrashlyticsCollectionEnabled
     }
 
-    fun getWorks(): StateFlow<List<Work>> {
-        return worksRepository.getAllWorks().stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000L),
-            initialValue = emptyList()
-        )
-    }
+    val works = worksRepository.getAllWorks().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000L),
+        initialValue = emptyList()
+    )
 
     fun setSelectedWork(work: Work?) {
         viewModelScope.launch {
             settingsRepository.setDefaultWork(work)
+        }
+    }
+
+    fun getApplicationLocalesTag(): String? {
+        return AppCompatDelegate.getApplicationLocales()[0]?.toLanguageTag()?.split("-")?.first()
+    }
+
+    fun setApplicationLocales(languageTag: String?) {
+        if (languageTag != null){
+            val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(languageTag)
+            AppCompatDelegate.setApplicationLocales(appLocale)
+        }else{
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
         }
     }
 }

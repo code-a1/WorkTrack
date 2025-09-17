@@ -1,29 +1,41 @@
 package com.codea1.worktrack.ui.settings
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -45,7 +57,7 @@ fun SettingsScreen(
     navController: NavHostController,
     settingsScreenViewModel: SettingsScreenViewModel = hiltViewModel()
 ) {
-    val works = settingsScreenViewModel.getWorks().collectAsState()
+    val works = settingsScreenViewModel.works.collectAsState()
     val selectedWork = settingsScreenViewModel.selectedWork.collectAsState()
 
     Scaffold(
@@ -105,7 +117,9 @@ fun SettingsScreen(
             },
             works = works.value,
             selectedWork = selectedWork.value,
-            onWorkSelected = { work -> settingsScreenViewModel.setSelectedWork(work) }
+            onWorkSelected = { work -> settingsScreenViewModel.setSelectedWork(work) },
+            currentLocale = settingsScreenViewModel.getApplicationLocalesTag(),
+            onSetLocale = { locale -> settingsScreenViewModel.setApplicationLocales(locale) }
         )
     }
 }
@@ -119,16 +133,20 @@ fun SettingsScreenContent(
     works: List<Work>,
     onWorkSelected: (Work?) -> Unit,
     selectedWork: Work?,
+    currentLocale: String?,
+    onSetLocale: (String?) -> Unit
 ) {
     Box(
         modifier = modifier.fillMaxWidth()
     ) {
+
+        var showSelectLanguageModel by remember { mutableStateOf(false) }
+
         LazyColumn {
             item {
                 Text(
                     text = stringResource(R.string.general_settings_section),
                     style = MaterialTheme.typography.titleLargeEmphasized,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier
                         .padding(top = 16.dp, start = 16.dp)
                 )
@@ -147,18 +165,65 @@ fun SettingsScreenContent(
                         text = stringResource(R.string.default_work_description),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    WorkPicker(
-                        works = works,
-                        selectedWork = selectedWork,
-                        onWorkSelected = onWorkSelected
+                    if (works.isEmpty()) {
+                        Box(
+                            modifier = Modifier.height(64.dp).padding(8.dp),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = stringResource(R.string.no_works_to_display),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                    } else {
+                        WorkPicker(
+                            works = works,
+                            selectedWork = selectedWork,
+                            onWorkSelected = onWorkSelected,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp)
+                        )
+                    }
+                }
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.app_language),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.choose_a_specific_language_for_the_app),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Default.Language,
+                        contentDescription = stringResource(R.string.app_language),
+                        modifier = Modifier
+                            .clickable {
+                                showSelectLanguageModel = true
+                            }
+                            .padding(horizontal = 16.dp)
                     )
                 }
+
             }
             item {
                 Text(
                     text = stringResource(R.string.other_settings_section),
                     style = MaterialTheme.typography.titleLargeEmphasized,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier
                         .padding(top = 16.dp, start = 16.dp)
                 )
@@ -223,7 +288,83 @@ fun SettingsScreenContent(
                 }
             }
         }
+
+        if (showSelectLanguageModel){
+            SelectLanguageModel(
+                onConfirm = { locale ->
+                    onSetLocale(locale)
+                    showSelectLanguageModel = false
+                },
+                onDismiss = { showSelectLanguageModel = false },
+                currentLocale = currentLocale
+            )
+        }
     }
+}
+
+@Composable
+fun SelectLanguageModel(onDismiss: () -> Unit, onConfirm: (String?) -> Unit, currentLocale: String?) {
+    Log.d("SelectLanguageModel", "Current locale: $currentLocale")
+    val availableLanguagesToLocaleMap = mapOf(
+        stringResource(R.string.english) to "en",
+        stringResource(R.string.italiano) to "it",
+        stringResource(R.string.system_default) to null
+    )
+    var selectedOption by remember { mutableStateOf(currentLocale) }
+    AlertDialog(
+        icon = {
+            Icon(Icons.Default.Language, contentDescription = "Example Icon")
+        },
+        title = {
+            Text(text = stringResource(R.string.select_a_language))
+        },
+        text = {
+            LazyColumn {
+                items(availableLanguagesToLocaleMap.toList()){
+                        item ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .selectable(
+                                selected = (item.second == selectedOption),
+                                onClick = { selectedOption = item.second },
+                            )
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = (item.second == selectedOption),
+                            onClick = null
+                        )
+                        Text(
+                            text = item.first,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 16.dp)
+                        )
+                    }
+
+                }
+            }
+        },
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onConfirm(selectedOption)
+                }
+            ) {
+                Text(stringResource(R.string.confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss
+            ) {
+                Text(stringResource(R.string.close))
+            }
+        }
+    )
 }
 
 @Preview
@@ -237,6 +378,14 @@ fun SettingsScreenPreview() {
             Work(2, "Work 2", 20.0f, 0xFF03DAC5.toInt())
         ),
         selectedWork = Work(1, "Work 1", 15.0f, 0xFF6200EE.toInt()),
-        onWorkSelected = {}
+        onWorkSelected = {},
+        currentLocale = "en",
+        onSetLocale = {}
     )
+}
+
+@Preview
+@Composable
+fun SelectLanguageModelPreview(onDismiss: () -> Unit = {}, onConfirm: (String?) -> Unit = {}, currentLocale: String? = "en") {
+    SelectLanguageModel(onDismiss = onDismiss, onConfirm = onConfirm, currentLocale = currentLocale)
 }
