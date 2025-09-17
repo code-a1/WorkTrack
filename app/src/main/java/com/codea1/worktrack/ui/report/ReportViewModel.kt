@@ -86,14 +86,14 @@ class ReportViewModel @Inject constructor(
             val works = worksRepository.getAllWorksSync()
             works.forEach {
                 for (date in startDate..endDate) {
-                    tracksRepository.getTotalDailyPayment(it.id, date)
-                    if (tracksRepository.getTotalDailyPayment(it.id, date) == 0f) continue
-                    tempMap[date] = map.value[date]?.plus(
+                    val totalDailyPayment = tracksRepository.getTotalDailyPayment(it.id, date)
+                    if (totalDailyPayment == 0f) continue
+                    tempMap[date] = tempMap[date]?.plus(
                         Pair(
                             it,
-                            tracksRepository.getTotalDailyPayment(it.id, date)
+                            totalDailyPayment
                         )
-                    ) ?: listOf(Pair(it, tracksRepository.getTotalDailyPayment(it.id, date)))
+                    ) ?: listOf(Pair(it, totalDailyPayment))
                 }
             }
             map.value = tempMap
