@@ -39,7 +39,7 @@
     <string name="delete_recording_popup_message">Premi il tasto \"Conferma\" per eliminare la traccia corrente. Questa azione non può essere annullata.</string>
     <string name="delete_recording">Elimina registrazione</string>
     <string name="confirm">Conferma</string>
-    <string name="selected">Selezionato</string>
+    <string name="selected_item">Selezionato</string>
     <string name="select_time">Seleziona l\'orario</string>
     <string name="edit_work">Modifica lavoro</string>
     <string name="new_work">Nuovo lavoro</string>

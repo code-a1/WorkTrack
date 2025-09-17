@@ -39,7 +39,7 @@
     <string name="delete_recording_popup_message">Press the \"Confirm\" button to delete the current track. This action cannot be undone.</string>
     <string name="delete_recording">Delete recording</string>
     <string name="confirm">Confirm</string>
-    <string name="selected">Selected</string>
+    <string name="selected_item">Selected</string>
     <string name="select_time">Select the time</string>
     <string name="edit_work">Edit work</string>
     <string name="new_work">New work</string>
