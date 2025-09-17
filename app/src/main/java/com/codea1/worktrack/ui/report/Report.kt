@@ -1,5 +1,9 @@
 package com.codea1.worktrack.ui.report
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -156,6 +160,7 @@ fun ReportScreenContent(
 
     Box(modifier = modifier.fillMaxWidth()) {
         Column {
+            val monthTracksValue = monthTracks.value
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -190,8 +195,23 @@ fun ReportScreenContent(
                 }
             }
             HorizontalDivider()
-            val monthTracksValue = monthTracks.value
-            if (monthTracksValue != null && monthTracksValue.isEmpty()) {
+
+            AnimatedVisibility(
+                visible = monthTracksValue == null,
+                enter = EnterTransition.None,
+                exit = fadeOut(animationSpec = tween(durationMillis = 100, delayMillis = 50))
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp)
+                ) {
+                    androidx.compose.material3.CircularProgressIndicator()
+                }
+            }
+
+            if(monthTracksValue != null && monthTracksValue.isEmpty()) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.fillMaxSize()
@@ -213,7 +233,7 @@ fun ReportScreenContent(
                         )
                     }
                 }
-            } else if (monthTracksValue != null) {
+            } else if (!monthTracksValue.isNullOrEmpty()) {
                 LazyColumn(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
