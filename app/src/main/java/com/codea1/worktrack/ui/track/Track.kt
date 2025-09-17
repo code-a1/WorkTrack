@@ -248,12 +248,20 @@ fun Track(
                             text = stringResource(R.string.work),
                             color = if (workErrorMessage.value != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                         )
-                        WorkPicker(
-                            modifier = Modifier.padding(top = 8.dp),
-                            works = works.value,
-                            selectedWork = selectedWork.value,
-                            onWorkSelected = { trackViewModel.setSelectedWork(it) }
-                        )
+                        val worksValue = works.value
+                        if(worksValue.isEmpty()){
+                            Box(
+                                modifier = Modifier.height(64.dp).padding(8.dp),
+                                contentAlignment = Alignment.Center
+                            ){}
+                        }else{
+                            WorkPicker(
+                                modifier = Modifier.padding(top = 8.dp),
+                                works = works.value,
+                                selectedWork = selectedWork.value,
+                                onWorkSelected = { trackViewModel.setSelectedWork(it) }
+                            )
+                        }
                         if (workErrorMessage.value != null) {
                             Text(
                                 text = stringResource(workErrorMessage.value!!),
