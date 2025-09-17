@@ -331,7 +331,12 @@ fun HomeScreenContent(
                 items(tracks) { track ->
                     TrackListItem(track = track, onClick = {
                         navController.navigate(Track(track.id))
-                    })
+                    }, modifier = Modifier.animateItem(
+                        fadeInSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessLow
+                        ),
+                    ))
                 }
             }
 
