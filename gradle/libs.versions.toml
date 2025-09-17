@@ -20,6 +20,7 @@ roomKtx = "2.5.2"
 roomRuntimeVersion = "2.5.2"
 roomTesting = "2.5.2"
 room = { id = "androidx.room", version.ref = "room" }
+appcompat = "1.7.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -48,6 +49,7 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomKtx" }
 room-testing = { module = "androidx.room:room-testing", version.ref = "roomTesting" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
