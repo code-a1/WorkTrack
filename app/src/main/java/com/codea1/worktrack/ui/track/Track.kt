@@ -87,7 +87,7 @@ fun Track(
 ) {
 
     val startTimePickerState = rememberTimePickerState(
-        initialHour = LocalTime.now().hour,
+        initialHour = (LocalTime.now().hour-1) % 24,
         initialMinute = LocalTime.now().minute,
         is24Hour = DateFormat.is24HourFormat(LocalContext.current)
     )
@@ -102,6 +102,8 @@ fun Track(
     if (selectedTrackID != null) {
         trackViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
     }else{
+        trackViewModel.setStartTime((LocalTime.now().hour-1) % 24, LocalTime.now().minute)
+        trackViewModel.setEndTime(LocalTime.now().hour, LocalTime.now().minute)
         trackViewModel.loadDefaultWork()
     }
 
