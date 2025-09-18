@@ -14,7 +14,7 @@ import androidx.navigation.toRoute
 import com.codea1.worktrack.ui.home.HomeScreen
 import com.codea1.worktrack.ui.report.ReportScreen
 import com.codea1.worktrack.ui.settings.SettingsScreen
-import com.codea1.worktrack.ui.track.Track
+import com.codea1.worktrack.ui.track.TrackScreen
 import com.codea1.worktrack.ui.work.ManageWork
 
 @Composable
@@ -67,7 +67,7 @@ fun AppNavHost(
             }
         ) { backStackEntry ->
             val track: Track = backStackEntry.toRoute()
-            Track(navController, track)
+            TrackScreen(navController, track)
         }
         composable<Settings> {
             SettingsScreen(modifier, navController)
