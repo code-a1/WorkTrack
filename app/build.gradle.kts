@@ -79,7 +79,7 @@ dependencies {
     implementation(libs.room.ktx)
     testImplementation(libs.room.testing)
 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)
