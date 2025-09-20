@@ -12,15 +12,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.codea1.worktrack.ui.home.HomeScreen
+import com.codea1.worktrack.ui.onboarding.OnboardingScreen
 import com.codea1.worktrack.ui.report.ReportScreen
 import com.codea1.worktrack.ui.settings.SettingsScreen
 import com.codea1.worktrack.ui.track.TrackScreen
-import com.codea1.worktrack.ui.work.ManageWork
+import com.codea1.worktrack.ui.work.ManageWorkScreen
 
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    startDestination: Home,
+    startDestination: Destination,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -50,7 +51,7 @@ fun AppNavHost(
             }
         ) { backStackEntry ->
             val new: New = backStackEntry.toRoute()
-            ManageWork(navController, new)
+            ManageWorkScreen(navController, new)
         }
         composable<Track>(
             enterTransition = {
@@ -71,6 +72,9 @@ fun AppNavHost(
         }
         composable<Settings> {
             SettingsScreen(modifier, navController)
+        }
+        composable<Onboarding> {
+            OnboardingScreen(modifier, {navController.navigate(Home)})
         }
     }
 }

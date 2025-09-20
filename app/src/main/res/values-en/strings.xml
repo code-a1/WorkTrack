@@ -71,4 +71,10 @@
     <string name="select_a_language">Select a language</string>
     <string name="app_language">App language</string>
     <string name="choose_a_specific_language_for_the_app">Choose a specific language for the app, or use the default system language</string>
+    <string name="welcome_to_worktrack">Welcome to WorkTrack!</string>
+    <string name="welcome_to_worktrack_description">Start tracking your work hours easily and efficiently.</string>
+    <string name="by_using_this_app_you_agree_to_our">"By using this app, you agree to our"</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="crash_reports_onboarding">Data from crash reports is collected by default to help us improve the app. You can change this in the app\'s settings.</string>
+    <string name="get_started">Get Started</string>
 </resources>

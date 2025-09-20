@@ -72,4 +72,10 @@
     <string name="select_a_language">Seleziona una lingua</string>
     <string name="app_language">Lingua dell\'app</string>
     <string name="choose_a_specific_language_for_the_app">Scegli una lingua specifica per l\'app, oppure usa quella predefinita di sistema</string>
+    <string name="welcome_to_worktrack">Benvenuto/a in WorkTrack!</string>
+    <string name="welcome_to_worktrack_description">Inizia a tenere traccia delle tue ore di lavoro in modo semplice ed efficiente.</string>
+    <string name="by_using_this_app_you_agree_to_our">Utilizzando questa app, accetti la nostra</string>
+    <string name="privacy_policy">Politica sulla Privacy</string>
+    <string name="crash_reports_onboarding">I dati dei crash report sono raccolti per impostazione predefinita per aiutarci a migliorare l\'app. È possibile modificare questa opzione nelle impostazioni dell\'app.</string>
+    <string name="get_started">Inizia</string>
 </resources>

@@ -2,17 +2,22 @@ package com.codea1.worktrack.ui.navigation
 
 import kotlinx.serialization.Serializable
 
-@Serializable
-data object Report
+open class Destination
 
 @Serializable
-data class New(var id: Int? = null)
+data object Report : Destination()
 
 @Serializable
-data object Home
+data class New(var id: Int? = null) : Destination()
 
 @Serializable
-data class Track(var id: Int? = null)
+data object Home : Destination()
 
 @Serializable
-data object Settings
+data class Track(var id: Int? = null) : Destination()
+
+@Serializable
+data object Settings: Destination()
+
+@Serializable
+data object Onboarding: Destination()

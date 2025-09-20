@@ -3,6 +3,7 @@ package com.codea1.worktrack.ui.home
 import androidx.compose.material3.SnackbarHostState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codea1.worktrack.data.SettingsRepository
 import com.codea1.worktrack.data.TracksRepository
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.data.WorksRepository
@@ -14,9 +15,10 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeScreenViewModel @Inject constructor(
     workRepository: WorksRepository,
-    trackRepository: TracksRepository
+    trackRepository: TracksRepository,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
     val works: StateFlow<List<Work>?> = workRepository.getAllWorks().stateIn(
         scope = viewModelScope,
@@ -43,20 +45,5 @@ class HomeViewModel @Inject constructor(
         _fabMenuExpanded.value = !_fabMenuExpanded.value
     }
 
-
-    /*companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-
-                val application =
-                    this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as WorkTrackApplication
-
-                HomeViewModel(
-                    workRepository = application.worksRepository,
-                    trackRepository = application.trackRepository
-                )
-            }
-        }
-    }*/
-
+    suspend fun isOnboardingToDisplay() = settingsRepository.isOnboardingToDisplay()
 }

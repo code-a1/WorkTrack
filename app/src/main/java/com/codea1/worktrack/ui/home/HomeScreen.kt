@@ -39,6 +39,7 @@ import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.material3.Typography
 import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,6 +62,7 @@ import com.codea1.worktrack.R
 import com.codea1.worktrack.data.TrackWithWork
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.ui.navigation.New
+import com.codea1.worktrack.ui.navigation.Onboarding
 import com.codea1.worktrack.ui.navigation.Report
 import com.codea1.worktrack.ui.navigation.Settings
 import com.codea1.worktrack.ui.navigation.Track
@@ -74,14 +76,20 @@ import java.util.Locale
 fun HomeScreen(
     modifier: Modifier = Modifier,
     navController: NavHostController,
-    homeViewModel: HomeViewModel = hiltViewModel()
+    homeScreenViewModel: HomeScreenViewModel = hiltViewModel()
 ) {
-    val works = homeViewModel.works.collectAsState()
-    val fabMenuExpanded = homeViewModel.fabMenuExpanded.collectAsState()
+    LaunchedEffect(true) {
+        if(homeScreenViewModel.isOnboardingToDisplay()){
+            navController.navigate(Onboarding)
+        }
+    }
+
+    val works = homeScreenViewModel.works.collectAsState()
+    val fabMenuExpanded = homeScreenViewModel.fabMenuExpanded.collectAsState()
 
     var cp by remember { mutableStateOf(PaddingValues(0.dp)) }
 
-    BackHandler(fabMenuExpanded.value) { homeViewModel.shrinkFabMenu() }
+    BackHandler(fabMenuExpanded.value) { homeScreenViewModel.shrinkFabMenu() }
 
     Box {
         Scaffold(
@@ -138,7 +146,7 @@ fun HomeScreen(
                 modifier = Modifier.padding(contentPadding),
                 works = works.value,
                 navController = navController,
-                tracks = homeViewModel.tracks.collectAsState().value
+                tracks = homeScreenViewModel.tracks.collectAsState().value
             )
         }
         if (fabMenuExpanded.value) {
@@ -146,7 +154,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.DarkGray.copy(alpha = 0.5f))
-                    .clickable { homeViewModel.shrinkFabMenu() }
+                    .clickable { homeScreenViewModel.shrinkFabMenu() }
                     .zIndex(0f)
             )
         }
@@ -159,7 +167,7 @@ fun HomeScreen(
                 button = {
                     ToggleFloatingActionButton(
                         checked = fabMenuExpanded.value,
-                        onCheckedChange = { homeViewModel.toggleFabMenu() },
+                        onCheckedChange = { homeScreenViewModel.toggleFabMenu() },
                         modifier =
                             Modifier
                                 .animateFloatingActionButton(
@@ -179,7 +187,7 @@ fun HomeScreen(
             ) {
                 FloatingActionButtonMenuItem(
                     onClick = {
-                        homeViewModel.shrinkFabMenu()
+                        homeScreenViewModel.shrinkFabMenu()
                         navController.navigate(New())
                     },
                     icon = {
@@ -196,12 +204,12 @@ fun HomeScreen(
                 FloatingActionButtonMenuItem(
                     onClick = {
                         if (works.value != null && works.value!!.isNotEmpty()) {
-                            homeViewModel.shrinkFabMenu()
+                            homeScreenViewModel.shrinkFabMenu()
                             navController.navigate(Track())
                         } else {
-                            homeViewModel.shrinkFabMenu()
+                            homeScreenViewModel.shrinkFabMenu()
                             CoroutineScope(Dispatchers.Main).launch {
-                                homeViewModel.snackBarHostState.showSnackbar(context.getString(R.string.create_work_first))
+                                homeScreenViewModel.snackBarHostState.showSnackbar(context.getString(R.string.create_work_first))
                             }
                         }
                     },
@@ -216,7 +224,7 @@ fun HomeScreen(
             }
         }
         SnackbarHost(
-            hostState = homeViewModel.snackBarHostState,
+            hostState = homeScreenViewModel.snackBarHostState,
             modifier = Modifier
                 .padding(cp)
                 .align(AbsoluteAlignment.BottomRight)
