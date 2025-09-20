@@ -129,10 +129,10 @@ fun ReportScreenPreview() {
 @Composable
 fun ReportScreenContent(
     modifier: Modifier = Modifier,
-    reportViewModel: ReportViewModel = hiltViewModel(),
+    reportScreenViewModel: ReportScreenViewModel = hiltViewModel(),
     onClickTrackID: (Int) -> Unit
 ) {
-    val selectedDate = reportViewModel.selectedDate.collectAsState().value
+    val selectedDate = reportScreenViewModel.selectedDate.collectAsState().value
 
     val fistDayOfMonth = selectedDate.with(TemporalAdjusters.firstDayOfMonth()).toEpochDay()
     val lastDayOfMonth = selectedDate.with(TemporalAdjusters.lastDayOfMonth()).toEpochDay()
@@ -143,19 +143,19 @@ fun ReportScreenContent(
     val year = selectedDate.year
 
     val trackSummary =
-        reportViewModel.getTrackSummary(fistDayOfMonth, lastDayOfMonth).collectAsState()
-    val total = reportViewModel.getTotalPaymentFlow(fistDayOfMonth, lastDayOfMonth)
+        reportScreenViewModel.getTrackSummary(fistDayOfMonth, lastDayOfMonth).collectAsState()
+    val total = reportScreenViewModel.getTotalPaymentFlow(fistDayOfMonth, lastDayOfMonth)
         .collectAsStateWithLifecycle()
     val totalTime =
-        reportViewModel.getTotalTimeFlow(fistDayOfMonth, lastDayOfMonth).collectAsState()
+        reportScreenViewModel.getTotalTimeFlow(fistDayOfMonth, lastDayOfMonth).collectAsState()
 
     val workMap =
-        reportViewModel.getTotalDailyPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
+        reportScreenViewModel.getTotalDailyPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
     val dailyMaxPayment =
-        reportViewModel.getDailyMaxPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
+        reportScreenViewModel.getDailyMaxPayment(fistDayOfMonth, lastDayOfMonth).collectAsState()
 
     val monthTracks = remember(fistDayOfMonth, lastDayOfMonth) {
-        reportViewModel.getTracksBetweenDates(fistDayOfMonth, lastDayOfMonth)
+        reportScreenViewModel.getTracksBetweenDates(fistDayOfMonth, lastDayOfMonth)
     }.collectAsState(initial = null)
 
     Box(modifier = modifier.fillMaxWidth()) {
@@ -169,7 +169,7 @@ fun ReportScreenContent(
                     .background(MaterialTheme.colorScheme.surface)
             ) {
                 IconButton(onClick = {
-                    reportViewModel.setSelectedDate(selectedDate.minusMonths(1))
+                    reportScreenViewModel.setSelectedDate(selectedDate.minusMonths(1))
                 }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowLeft,
@@ -184,7 +184,7 @@ fun ReportScreenContent(
                 IconButton(
                     onClick = {
                         if (selectedDate.month != LocalDate.now().month || selectedDate.year != LocalDate.now().year) {
-                            reportViewModel.setSelectedDate(selectedDate.plusMonths(1))
+                            reportScreenViewModel.setSelectedDate(selectedDate.plusMonths(1))
                         }
                     }
                 ) {

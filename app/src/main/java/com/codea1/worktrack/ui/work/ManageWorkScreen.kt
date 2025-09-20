@@ -70,21 +70,21 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ManageWork(
+fun ManageWorkScreen(
     navController: NavHostController,
     newWork: New,
-    manageWorkViewModel: ManageWorkViewModel = hiltViewModel()
+    manageWorkScreenViewModel: ManageWorkScreenViewModel = hiltViewModel()
 ) {
 
     val workID = newWork.id
     if (workID != null) {
-        manageWorkViewModel.setCurrentWork(workID)
+        manageWorkScreenViewModel.setCurrentWork(workID)
     }
 
-    val selectedIndex = manageWorkViewModel.selectedIndex.collectAsState()
-    val workNameError = manageWorkViewModel.workNameError.collectAsState()
-    val hourlyRateError = manageWorkViewModel.hourlyRateError.collectAsState()
-    val colorError = manageWorkViewModel.colorError.collectAsState()
+    val selectedIndex = manageWorkScreenViewModel.selectedIndex.collectAsState()
+    val workNameError = manageWorkScreenViewModel.workNameError.collectAsState()
+    val hourlyRateError = manageWorkScreenViewModel.hourlyRateError.collectAsState()
+    val colorError = manageWorkScreenViewModel.colorError.collectAsState()
 
     var rememberOpenDialog by remember { mutableStateOf(false) }
 
@@ -112,11 +112,11 @@ fun ManageWork(
                     TextButton(onClick = {
                         CoroutineScope(Dispatchers.Main).launch {
                             if (workID != null) {
-                                if (manageWorkViewModel.insertWork(update = true, id = workID)) {
+                                if (manageWorkScreenViewModel.insertWork(update = true, id = workID)) {
                                     navController.popBackStack()
                                 }
                             } else {
-                                if (manageWorkViewModel.insertWork(update = false)) {
+                                if (manageWorkScreenViewModel.insertWork(update = false)) {
                                     navController.popBackStack()
                                 }
                             }
@@ -141,7 +141,7 @@ fun ManageWork(
                         modifier = Modifier.padding(end = 16.dp)
                     )
                     OutlinedTextField(
-                        state = manageWorkViewModel.workNameState,
+                        state = manageWorkScreenViewModel.workNameState,
                         label = { Text(stringResource(R.string.work_name)) },
                         lineLimits = TextFieldLineLimits.SingleLine,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -171,7 +171,7 @@ fun ManageWork(
                         modifier = Modifier.padding(end = 16.dp)
                     )
                     OutlinedTextField(
-                        state = manageWorkViewModel.hourlyRateState,
+                        state = manageWorkScreenViewModel.hourlyRateState,
                         label = { Text(stringResource(R.string.hourly_rate)) },
                         lineLimits = TextFieldLineLimits.SingleLine,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -252,10 +252,10 @@ fun ManageWork(
             item {
                 ColorPicker(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    colorList = manageWorkViewModel.colorList,
+                    colorList = manageWorkScreenViewModel.colorList,
                     selectedIndex = selectedIndex.value
                 ) {
-                    manageWorkViewModel.setSelectedIndex(it)
+                    manageWorkScreenViewModel.setSelectedIndex(it)
                 }
             }
 
@@ -315,7 +315,7 @@ fun ManageWork(
                     Text(
                         text = stringResource(
                             R.string.delete_work_popup_title,
-                            manageWorkViewModel.workNameState.text
+                            manageWorkScreenViewModel.workNameState.text
                         )
                     )
                 },
@@ -329,7 +329,7 @@ fun ManageWork(
                     Button(
                         onClick = {
                             CoroutineScope(Dispatchers.Main).launch {
-                                manageWorkViewModel.deleteWork(workID)
+                                manageWorkScreenViewModel.deleteWork(workID)
                                 rememberOpenDialog = false
                                 navController.navigate(Home)
                             }

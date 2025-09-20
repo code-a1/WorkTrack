@@ -24,7 +24,7 @@ import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @HiltViewModel
-class TrackViewModel @Inject constructor(
+class TrackScreenViewModel @Inject constructor(
     private val tracksRepository: TracksRepository,
     private val worksRepository: WorksRepository,
     private val dateFormatter: DateTimeFormatter,

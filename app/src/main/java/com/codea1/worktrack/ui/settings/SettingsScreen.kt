@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -40,6 +41,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -285,6 +292,47 @@ fun SettingsScreenContent(
                         onCheckedChange = onCrashlyticsChange,
                         modifier = Modifier.padding(start = 16.dp)
                     )
+                }
+            }
+            item{
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    val uriHandler = LocalUriHandler.current
+                    Text(
+                        text = "v 1.0.0",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier
+                            .padding(start = 16.dp, end = 16.dp, top = 32.dp)
+                    )
+                    Text(
+                        text = "Privacy Policy",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp)
+                            .clickable {
+                            uriHandler.openUri("https://github.com/code-a1/WorkTrack/blob/main/Privacy.md")
+                        }
+                    )
+                    Row {
+                        Text(
+                            buildAnnotatedString {
+                                append("The icon of the app is provided under the ")
+                                withLink(
+                                    LinkAnnotation.Url("https://www.apache.org/licenses/LICENSE-2.0.txt",
+                                        TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary)))
+                                ){
+                                    append("Apache License Version 2.0")
+                                }
+                            },
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                    }
                 }
             }
         }

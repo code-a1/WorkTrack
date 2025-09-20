@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ManageWorkViewModel @Inject constructor(
+class ManageWorkScreenViewModel @Inject constructor(
     private val workRepository: WorksRepository,
 ) : ViewModel() {
     val workNameState = TextFieldState()

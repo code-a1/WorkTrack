@@ -68,7 +68,7 @@ import java.time.LocalTime
 fun TrackScreen(
     navController: NavHostController,
     selectedTrack: Track,
-    trackViewModel: TrackViewModel = hiltViewModel()
+    trackScreenViewModel: TrackScreenViewModel = hiltViewModel()
 ) {
 
     val startTimePickerState = rememberTimePickerState(
@@ -85,17 +85,17 @@ fun TrackScreen(
 
     val selectedTrackID = selectedTrack.id
     if (selectedTrackID != null) {
-        trackViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
+        trackScreenViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
     }else{
-        trackViewModel.setStartTime((((LocalTime.now().hour-1) % 24) + 24) % 24, LocalTime.now().minute)
-        trackViewModel.setEndTime(LocalTime.now().hour, LocalTime.now().minute)
-        trackViewModel.loadDefaultWork()
+        trackScreenViewModel.setStartTime((((LocalTime.now().hour-1) % 24) + 24) % 24, LocalTime.now().minute)
+        trackScreenViewModel.setEndTime(LocalTime.now().hour, LocalTime.now().minute)
+        trackScreenViewModel.loadDefaultWork()
     }
 
-    val selectedLocalDate = trackViewModel.selectedLocalDate.collectAsState()
-    val works = trackViewModel.works.collectAsState()
-    val selectedWork = trackViewModel.selectedWork.collectAsState()
-    val workErrorMessage = trackViewModel.workErrorMessage.collectAsState()
+    val selectedLocalDate = trackScreenViewModel.selectedLocalDate.collectAsState()
+    val works = trackScreenViewModel.works.collectAsState()
+    val selectedWork = trackScreenViewModel.selectedWork.collectAsState()
+    val workErrorMessage = trackScreenViewModel.workErrorMessage.collectAsState()
 
     Scaffold(
         topBar = {
@@ -120,10 +120,10 @@ fun TrackScreen(
                 actions = {
                     TextButton(onClick = {
                         CoroutineScope(Dispatchers.Main).launch {
-                            if (selectedTrackID == null && trackViewModel.saveTrack()) {
+                            if (selectedTrackID == null && trackScreenViewModel.saveTrack()) {
                                 navController.popBackStack()
                             }
-                            if (selectedTrackID != null && trackViewModel.updateTrack(
+                            if (selectedTrackID != null && trackScreenViewModel.updateTrack(
                                     selectedTrackID
                                 )
                             ) {
@@ -147,16 +147,16 @@ fun TrackScreen(
             works = works.value,
             selectedWork = selectedWork.value,
             selectedTrackID = selectedTrackID,
-            onSetDate = { date -> trackViewModel.setDate(date) },
-            selectedDateFormatted = trackViewModel.selectedDateFormatted,
-            formatTime = { time, is24Hour -> trackViewModel.formatTime(time, is24Hour) },
+            onSetDate = { date -> trackScreenViewModel.setDate(date) },
+            selectedDateFormatted = trackScreenViewModel.selectedDateFormatted,
+            formatTime = { time, is24Hour -> trackScreenViewModel.formatTime(time, is24Hour) },
             onStartTimeConfirm = { hour, minute ->
-                trackViewModel.setStartTime(hour, minute)
+                trackScreenViewModel.setStartTime(hour, minute)
             },
-            onEndTimeConfirm = { hour, minute -> trackViewModel.setEndTime(hour, minute) },
-            onWorkSelected = { work -> trackViewModel.setSelectedWork(work) },
-            descriptionTextFieldState = trackViewModel.descriptionTextFieldState,
-            onTrackDelete = { trackID -> trackViewModel.deleteTrack(trackID) },
+            onEndTimeConfirm = { hour, minute -> trackScreenViewModel.setEndTime(hour, minute) },
+            onWorkSelected = { work -> trackScreenViewModel.setSelectedWork(work) },
+            descriptionTextFieldState = trackScreenViewModel.descriptionTextFieldState,
+            onTrackDelete = { trackID -> trackScreenViewModel.deleteTrack(trackID) },
             onTrackDeleteComplete = { navController.popBackStack() }
         )
     }

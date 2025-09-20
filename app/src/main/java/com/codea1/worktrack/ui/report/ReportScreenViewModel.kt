@@ -15,7 +15,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
-class ReportViewModel @Inject constructor(
+class ReportScreenViewModel @Inject constructor(
     private val tracksRepository: TracksRepository,
     private val worksRepository: WorksRepository
 ) : ViewModel() {
