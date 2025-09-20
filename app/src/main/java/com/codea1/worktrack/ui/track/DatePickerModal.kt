@@ -50,7 +50,8 @@ fun DatePickerModal(
 class CurrentOrPreviousDates : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
         val today = LocalDate.now()
-        val selectedDate = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneId.systemDefault()).toLocalDate()
+        val selectedDate =
+            Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneId.systemDefault()).toLocalDate()
         return !selectedDate.isAfter(today)
     }
 }

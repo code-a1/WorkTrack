@@ -31,11 +31,13 @@ class TrackScreenViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
-    private var _selectedLocalDate = MutableStateFlow(if (LocalTime.now().hour == 0) {
-        LocalDate.now().minusDays(1)
-    } else {
-        LocalDate.now()
-    })
+    private var _selectedLocalDate = MutableStateFlow(
+        if (LocalTime.now().hour == 0) {
+            LocalDate.now().minusDays(1)
+        } else {
+            LocalDate.now()
+        }
+    )
     val selectedLocalDate = _selectedLocalDate
 
     private var _selectedWork = MutableStateFlow<Work?>(null)

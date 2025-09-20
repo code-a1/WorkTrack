@@ -72,7 +72,7 @@ fun TrackScreen(
 ) {
 
     val startTimePickerState = rememberTimePickerState(
-        initialHour = (((LocalTime.now().hour-1) % 24) + 24) % 24,
+        initialHour = (((LocalTime.now().hour - 1) % 24) + 24) % 24,
         initialMinute = LocalTime.now().minute,
         is24Hour = DateFormat.is24HourFormat(LocalContext.current)
     )
@@ -85,9 +85,16 @@ fun TrackScreen(
 
     val selectedTrackID = selectedTrack.id
     if (selectedTrackID != null) {
-        trackScreenViewModel.setCurrentTrack(selectedTrackID, startTimePickerState, endTimePickerState)
-    }else{
-        trackScreenViewModel.setStartTime((((LocalTime.now().hour-1) % 24) + 24) % 24, LocalTime.now().minute)
+        trackScreenViewModel.setCurrentTrack(
+            selectedTrackID,
+            startTimePickerState,
+            endTimePickerState
+        )
+    } else {
+        trackScreenViewModel.setStartTime(
+            (((LocalTime.now().hour - 1) % 24) + 24) % 24,
+            LocalTime.now().minute
+        )
         trackScreenViewModel.setEndTime(LocalTime.now().hour, LocalTime.now().minute)
         trackScreenViewModel.loadDefaultWork()
     }
@@ -433,7 +440,7 @@ fun TimePickerInput(
             interactionSource = interactionSource
         )
 
-        if (interactionSource.collectIsPressedAsState().value){
+        if (interactionSource.collectIsPressedAsState().value) {
             showTimePickerModal = true
         }
 
@@ -448,7 +455,7 @@ fun TimePickerInput(
         if (showTimePickerModal) {
             TimePickerModal(
                 timePickerState = tempTimePickerState,
-                onDismiss = { showTimePickerModal = false; focusManager.clearFocus()},
+                onDismiss = { showTimePickerModal = false; focusManager.clearFocus() },
                 onConfirm = {
                     timePickerState.hour = tempTimePickerState.hour
                     timePickerState.minute = tempTimePickerState.minute
@@ -493,7 +500,7 @@ fun DatePickerInput(
             interactionSource = interactionSource
         )
 
-        if (interactionSource.collectIsPressedAsState().value){
+        if (interactionSource.collectIsPressedAsState().value) {
             showDatePickerModal = true
         }
 
@@ -501,7 +508,7 @@ fun DatePickerInput(
 
         if (showDatePickerModal) {
             DatePickerModal(
-                onDateSelected = {date -> onDateSelected(date); focusManager.clearFocus()},
+                onDateSelected = { date -> onDateSelected(date); focusManager.clearFocus() },
                 onDismiss = { showDatePickerModal = false; focusManager.clearFocus() },
                 selectedLocalDate = selectedLocalDate
             )
@@ -517,5 +524,5 @@ fun TimePickerState.getSelectedTime(): LocalTime {
 @Preview
 @Composable
 fun TrackPreview() {
-    TrackScreen(navController = rememberNavController(), Track() )
+    TrackScreen(navController = rememberNavController(), Track())
 }

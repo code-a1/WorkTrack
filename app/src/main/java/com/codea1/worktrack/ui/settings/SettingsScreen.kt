@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -158,8 +157,8 @@ fun SettingsScreenContent(
                         .padding(top = 16.dp, start = 16.dp)
                 )
             }
-            item{
-                Column (
+            item {
+                Column(
                     Modifier
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                         .fillMaxWidth()
@@ -174,9 +173,11 @@ fun SettingsScreenContent(
                     )
                     if (works.isEmpty()) {
                         Box(
-                            modifier = Modifier.height(64.dp).padding(8.dp),
+                            modifier = Modifier
+                                .height(64.dp)
+                                .padding(8.dp),
                             contentAlignment = Alignment.Center
-                        ){
+                        ) {
                             Text(
                                 text = stringResource(R.string.no_works_to_display),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -294,7 +295,7 @@ fun SettingsScreenContent(
                     )
                 }
             }
-            item{
+            item {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -314,17 +315,19 @@ fun SettingsScreenContent(
                         modifier = Modifier
                             .padding(horizontal = 16.dp)
                             .clickable {
-                            uriHandler.openUri("https://github.com/code-a1/WorkTrack/blob/main/Privacy.md")
-                        }
+                                uriHandler.openUri("https://github.com/code-a1/WorkTrack/blob/main/Privacy.md")
+                            }
                     )
                     Row {
                         Text(
                             buildAnnotatedString {
                                 append("The icon of the app is provided under the ")
                                 withLink(
-                                    LinkAnnotation.Url("https://www.apache.org/licenses/LICENSE-2.0.txt",
-                                        TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary)))
-                                ){
+                                    LinkAnnotation.Url(
+                                        "https://www.apache.org/licenses/LICENSE-2.0.txt",
+                                        TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary))
+                                    )
+                                ) {
                                     append("Apache License Version 2.0")
                                 }
                             },
@@ -337,7 +340,7 @@ fun SettingsScreenContent(
             }
         }
 
-        if (showSelectLanguageModel){
+        if (showSelectLanguageModel) {
             SelectLanguageModel(
                 onConfirm = { locale ->
                     onSetLocale(locale)
@@ -351,7 +354,11 @@ fun SettingsScreenContent(
 }
 
 @Composable
-fun SelectLanguageModel(onDismiss: () -> Unit, onConfirm: (String?) -> Unit, currentLocale: String?) {
+fun SelectLanguageModel(
+    onDismiss: () -> Unit,
+    onConfirm: (String?) -> Unit,
+    currentLocale: String?
+) {
     Log.d("SelectLanguageModel", "Current locale: $currentLocale")
     val availableLanguagesToLocaleMap = mapOf(
         stringResource(R.string.english) to "en",
@@ -368,8 +375,7 @@ fun SelectLanguageModel(onDismiss: () -> Unit, onConfirm: (String?) -> Unit, cur
         },
         text = {
             LazyColumn {
-                items(availableLanguagesToLocaleMap.toList()){
-                        item ->
+                items(availableLanguagesToLocaleMap.toList()) { item ->
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -434,6 +440,10 @@ fun SettingsScreenPreview() {
 
 @Preview
 @Composable
-fun SelectLanguageModelPreview(onDismiss: () -> Unit = {}, onConfirm: (String?) -> Unit = {}, currentLocale: String? = "en") {
+fun SelectLanguageModelPreview(
+    onDismiss: () -> Unit = {},
+    onConfirm: (String?) -> Unit = {},
+    currentLocale: String? = "en"
+) {
     SelectLanguageModel(onDismiss = onDismiss, onConfirm = onConfirm, currentLocale = currentLocale)
 }

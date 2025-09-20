@@ -112,7 +112,11 @@ fun ManageWorkScreen(
                     TextButton(onClick = {
                         CoroutineScope(Dispatchers.Main).launch {
                             if (workID != null) {
-                                if (manageWorkScreenViewModel.insertWork(update = true, id = workID)) {
+                                if (manageWorkScreenViewModel.insertWork(
+                                        update = true,
+                                        id = workID
+                                    )
+                                ) {
                                     navController.popBackStack()
                                 }
                             } else {

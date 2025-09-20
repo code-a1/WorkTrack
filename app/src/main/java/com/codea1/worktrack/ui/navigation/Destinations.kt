@@ -17,7 +17,7 @@ data object Home : Destination()
 data class Track(var id: Int? = null) : Destination()
 
 @Serializable
-data object Settings: Destination()
+data object Settings : Destination()
 
 @Serializable
-data object Onboarding: Destination()
+data object Onboarding : Destination()

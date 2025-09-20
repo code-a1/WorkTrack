@@ -211,7 +211,7 @@ fun ReportScreenContent(
                 }
             }
 
-            if(monthTracksValue != null && monthTracksValue.isEmpty()) {
+            if (monthTracksValue != null && monthTracksValue.isEmpty()) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.fillMaxSize()

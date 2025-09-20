@@ -64,7 +64,8 @@ fun WorkPicker(
                         )
                     }
                 },
-                modifier = Modifier.padding(4.dp)
+                modifier = Modifier
+                    .padding(4.dp)
                     .animateItem(
                         fadeInSpec = spring(
                             dampingRatio = Spring.DampingRatioMediumBouncy,

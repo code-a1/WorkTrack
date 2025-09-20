@@ -74,7 +74,7 @@ fun AppNavHost(
             SettingsScreen(modifier, navController)
         }
         composable<Onboarding> {
-            OnboardingScreen(modifier, {navController.navigate(Home)})
+            OnboardingScreen(modifier, { navController.navigate(Home) })
         }
     }
 }

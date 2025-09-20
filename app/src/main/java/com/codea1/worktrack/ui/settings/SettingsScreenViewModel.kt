@@ -56,10 +56,10 @@ class SettingsScreenViewModel @Inject constructor(
     }
 
     fun setApplicationLocales(languageTag: String?) {
-        if (languageTag != null){
+        if (languageTag != null) {
             val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(languageTag)
             AppCompatDelegate.setApplicationLocales(appLocale)
-        }else{
+        } else {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
         }
     }

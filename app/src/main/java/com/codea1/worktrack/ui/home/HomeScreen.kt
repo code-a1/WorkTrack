@@ -79,7 +79,7 @@ fun HomeScreen(
     homeScreenViewModel: HomeScreenViewModel = hiltViewModel()
 ) {
     LaunchedEffect(true) {
-        if(homeScreenViewModel.isOnboardingToDisplay()){
+        if (homeScreenViewModel.isOnboardingToDisplay()) {
             navController.navigate(Onboarding)
         }
     }
@@ -209,7 +209,11 @@ fun HomeScreen(
                         } else {
                             homeScreenViewModel.shrinkFabMenu()
                             CoroutineScope(Dispatchers.Main).launch {
-                                homeScreenViewModel.snackBarHostState.showSnackbar(context.getString(R.string.create_work_first))
+                                homeScreenViewModel.snackBarHostState.showSnackbar(
+                                    context.getString(
+                                        R.string.create_work_first
+                                    )
+                                )
                             }
                         }
                     },
@@ -337,14 +341,16 @@ fun HomeScreenContent(
 
             if (tracks != null) {
                 items(tracks) { track ->
-                    TrackListItem(track = track, onClick = {
-                        navController.navigate(Track(track.id))
-                    }, modifier = Modifier.animateItem(
-                        fadeInSpec = spring(
-                            dampingRatio = Spring.DampingRatioMediumBouncy,
-                            stiffness = Spring.StiffnessLow
-                        ),
-                    ))
+                    TrackListItem(
+                        track = track, onClick = {
+                            navController.navigate(Track(track.id))
+                        }, modifier = Modifier.animateItem(
+                            fadeInSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessLow
+                            ),
+                        )
+                    )
                 }
             }
 

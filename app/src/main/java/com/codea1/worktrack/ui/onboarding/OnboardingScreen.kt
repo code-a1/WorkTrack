@@ -34,11 +34,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 @Composable
-fun OnboardingScreen(modifier: Modifier = Modifier, onOnboardingComplete: () -> Unit, onboardingScreenViewModel: OnboardingScreenViewModel = hiltViewModel()) {
+fun OnboardingScreen(
+    modifier: Modifier = Modifier,
+    onOnboardingComplete: () -> Unit,
+    onboardingScreenViewModel: OnboardingScreenViewModel = hiltViewModel()
+) {
     Scaffold(
         modifier = modifier.fillMaxSize()
-    ){
-        innerPadding ->
+    ) { innerPadding ->
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
@@ -51,7 +54,7 @@ fun OnboardingScreen(modifier: Modifier = Modifier, onOnboardingComplete: () -> 
                 modifier = Modifier
                     .padding(horizontal = 32.dp)
                     .padding(top = 56.dp)
-            ){
+            ) {
                 Image(
                     imageVector = Icons.Default.WavingHand,
                     contentDescription = stringResource(R.string.no_tracks_in_this_month),
@@ -89,9 +92,11 @@ fun OnboardingScreen(modifier: Modifier = Modifier, onOnboardingComplete: () -> 
                         text = buildAnnotatedString {
                             append(stringResource(R.string.by_using_this_app_you_agree_to_our) + " ")
                             withLink(
-                                LinkAnnotation.Url("https://github.com/code-a1/WorkTrack/blob/main/Privacy.md",
-                                    TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary)))
-                            ){
+                                LinkAnnotation.Url(
+                                    "https://github.com/code-a1/WorkTrack/blob/main/Privacy.md",
+                                    TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary))
+                                )
+                            ) {
                                 append(stringResource(R.string.privacy_policy))
                             }
                             append(".\n")
