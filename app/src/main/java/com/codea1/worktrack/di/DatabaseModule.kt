@@ -2,6 +2,8 @@ package com.codea1.worktrack.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.codea1.worktrack.data.AppDatabase
 import com.codea1.worktrack.data.TrackDao
 import com.codea1.worktrack.data.WorkDao
@@ -19,7 +21,14 @@ object DatabaseModule {
     @Provides
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
         return Room.databaseBuilder(context, AppDatabase::class.java, "worktrack_database")
+            .addMigrations(MIGRATION_1_2)
             .build()
+    }
+
+    val MIGRATION_1_2 = object : Migration(1, 2) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_Track_workId ON Track(workId)")
+        }
     }
 
     @Singleton
