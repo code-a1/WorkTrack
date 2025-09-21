@@ -52,8 +52,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import com.codea1.worktrack.R
 import com.codea1.worktrack.data.Work
 import com.codea1.worktrack.ui.navigation.Track
@@ -66,9 +64,9 @@ import java.time.LocalTime
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrackScreen(
-    navController: NavHostController,
     selectedTrack: Track,
-    trackScreenViewModel: TrackScreenViewModel = hiltViewModel()
+    trackScreenViewModel: TrackScreenViewModel = hiltViewModel(),
+    onClose: () -> Unit
 ) {
 
     val startTimePickerState = rememberTimePickerState(
@@ -115,9 +113,7 @@ fun TrackScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.popBackStack()
-                    }) {
+                    IconButton(onClick = onClose) {
                         Icon(
                             Icons.Default.Close,
                             stringResource(R.string.close)
@@ -128,13 +124,13 @@ fun TrackScreen(
                     TextButton(onClick = {
                         CoroutineScope(Dispatchers.Main).launch {
                             if (selectedTrackID == null && trackScreenViewModel.saveTrack()) {
-                                navController.popBackStack()
+                                onClose()
                             }
                             if (selectedTrackID != null && trackScreenViewModel.updateTrack(
                                     selectedTrackID
                                 )
                             ) {
-                                navController.popBackStack()
+                                onClose()
                             }
                         }
                     }) {
@@ -164,7 +160,7 @@ fun TrackScreen(
             onWorkSelected = { work -> trackScreenViewModel.setSelectedWork(work) },
             descriptionTextFieldState = trackScreenViewModel.descriptionTextFieldState,
             onTrackDelete = { trackID -> trackScreenViewModel.deleteTrack(trackID) },
-            onTrackDeleteComplete = { navController.popBackStack() }
+            onTrackDeleteComplete = onClose
         )
     }
 }
@@ -524,5 +520,8 @@ fun TimePickerState.getSelectedTime(): LocalTime {
 @Preview
 @Composable
 fun TrackPreview() {
-    TrackScreen(navController = rememberNavController(), Track())
+    TrackScreen(
+        selectedTrack = Track(),
+        onClose = {}
+    )
 }

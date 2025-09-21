@@ -60,10 +60,8 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.star
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.codea1.worktrack.R
-import com.codea1.worktrack.ui.navigation.Home
-import com.codea1.worktrack.ui.navigation.New
+import com.codea1.worktrack.ui.navigation.Work
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -71,9 +69,10 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ManageWorkScreen(
-    navController: NavHostController,
-    newWork: New,
-    manageWorkScreenViewModel: ManageWorkScreenViewModel = hiltViewModel()
+    newWork: Work,
+    manageWorkScreenViewModel: ManageWorkScreenViewModel = hiltViewModel(),
+    onClose: () -> Unit,
+    onClickHome: () -> Unit,
 ) {
 
     val workID = newWork.id
@@ -99,9 +98,7 @@ fun ManageWorkScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.popBackStack()
-                    }) {
+                    IconButton(onClick = onClose) {
                         Icon(
                             Icons.Default.Close,
                             stringResource(R.string.close)
@@ -117,11 +114,11 @@ fun ManageWorkScreen(
                                         id = workID
                                     )
                                 ) {
-                                    navController.popBackStack()
+                                    onClose()
                                 }
                             } else {
                                 if (manageWorkScreenViewModel.insertWork(update = false)) {
-                                    navController.popBackStack()
+                                    onClose()
                                 }
                             }
                         }
@@ -335,7 +332,7 @@ fun ManageWorkScreen(
                             CoroutineScope(Dispatchers.Main).launch {
                                 manageWorkScreenViewModel.deleteWork(workID)
                                 rememberOpenDialog = false
-                                navController.navigate(Home)
+                                onClickHome()
                             }
                         }
                     ) {

@@ -8,7 +8,7 @@ open class Destination
 data object Report : Destination()
 
 @Serializable
-data class New(var id: Int? = null) : Destination()
+data class Work(var id: Int? = null) : Destination()
 
 @Serializable
 data object Home : Destination()

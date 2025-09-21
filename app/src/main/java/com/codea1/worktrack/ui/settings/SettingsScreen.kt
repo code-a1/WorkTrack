@@ -49,19 +49,17 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
 import com.codea1.worktrack.data.Work
-import com.codea1.worktrack.ui.navigation.Home
-import com.codea1.worktrack.ui.navigation.Report
 import com.codea1.worktrack.ui.track.WorkPicker
 
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    navController: NavHostController,
-    settingsScreenViewModel: SettingsScreenViewModel = hiltViewModel()
+    settingsScreenViewModel: SettingsScreenViewModel = hiltViewModel(),
+    onClickHome: () -> Unit,
+    onClickReport: () -> Unit
 ) {
     val works = settingsScreenViewModel.works.collectAsState()
     val selectedWork = settingsScreenViewModel.selectedWork.collectAsState()
@@ -73,9 +71,7 @@ fun SettingsScreen(
                 NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
                     NavigationBarItem(
                         selected = false,
-                        onClick = {
-                            navController.navigate(route = Home)
-                        },
+                        onClick = onClickHome,
                         icon = {
                             Icon(
                                 Icons.Default.Home,
@@ -86,9 +82,7 @@ fun SettingsScreen(
                     )
                     NavigationBarItem(
                         selected = false,
-                        onClick = {
-                            navController.navigate(route = Report)
-                        },
+                        onClick = onClickReport,
                         icon = {
                             Icon(
                                 Icons.Default.QueryStats,

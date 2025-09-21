@@ -30,13 +30,33 @@ fun AppNavHost(
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None }
     ) {
+        val onClickTrack = { id: Int -> navController.navigate(Track(id))}
+        val onClickSettings = { navController.navigate(Settings) }
+        val onClickHome = { navController.navigate(Home) }
+        val onClickReport = { navController.navigate(Report) }
+        val onClose: () -> Unit = { navController.popBackStack() }
+
         composable<Home> {
-            HomeScreen(modifier, navController)
+            HomeScreen(
+                modifier = modifier,
+                onOnboardingToDisplay = {navController.navigate(Onboarding)},
+                onClickReport = onClickReport,
+                onClickSettings = onClickSettings,
+                onClickNewWork = { navController.navigate(Work()) },
+                onClickNewTrack = { navController.navigate(Track()) },
+                onClickWork = {navController.navigate(Work(it))},
+                onClickTrack = onClickTrack,
+            )
         }
         composable<Report> {
-            ReportScreen(modifier, navController)
+            ReportScreen(
+                modifier = modifier,
+                onClickTrack = onClickTrack,
+                onClickHome = onClickHome,
+                onClickSettings = onClickSettings
+            )
         }
-        composable<New>(
+        composable<Work>(
             enterTransition = {
                 slideInVertically(
                     initialOffsetY = { it },
@@ -50,8 +70,12 @@ fun AppNavHost(
                 )
             }
         ) { backStackEntry ->
-            val new: New = backStackEntry.toRoute()
-            ManageWorkScreen(navController, new)
+            val work: Work = backStackEntry.toRoute()
+            ManageWorkScreen(
+                newWork = work,
+                onClose = onClose,
+                onClickHome = onClickHome
+            )
         }
         composable<Track>(
             enterTransition = {
@@ -68,10 +92,17 @@ fun AppNavHost(
             }
         ) { backStackEntry ->
             val track: Track = backStackEntry.toRoute()
-            TrackScreen(navController, track)
+            TrackScreen(
+                selectedTrack = track,
+                onClose = onClose
+            )
         }
         composable<Settings> {
-            SettingsScreen(modifier, navController)
+            SettingsScreen(
+                modifier = modifier,
+                onClickHome = onClickHome,
+                onClickReport = onClickReport
+            )
         }
         composable<Onboarding> {
             OnboardingScreen(modifier, { navController.navigate(Home) })

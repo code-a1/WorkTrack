@@ -56,16 +56,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
 import com.codea1.worktrack.data.TrackWithWork
 import com.codea1.worktrack.data.Work
-import com.codea1.worktrack.ui.navigation.New
-import com.codea1.worktrack.ui.navigation.Onboarding
-import com.codea1.worktrack.ui.navigation.Report
-import com.codea1.worktrack.ui.navigation.Settings
-import com.codea1.worktrack.ui.navigation.Track
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,12 +69,18 @@ import java.util.Locale
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    navController: NavHostController,
-    homeScreenViewModel: HomeScreenViewModel = hiltViewModel()
+    homeScreenViewModel: HomeScreenViewModel = hiltViewModel(),
+    onOnboardingToDisplay: () -> Unit,
+    onClickReport: () -> Unit,
+    onClickSettings: () -> Unit,
+    onClickNewTrack: () -> Unit,
+    onClickNewWork: () -> Unit,
+    onClickWork: (Int) -> Unit,
+    onClickTrack: (Int) -> Unit,
 ) {
     LaunchedEffect(true) {
         if (homeScreenViewModel.isOnboardingToDisplay()) {
-            navController.navigate(Onboarding)
+            onOnboardingToDisplay()
         }
     }
 
@@ -110,9 +110,7 @@ fun HomeScreen(
                         )
                         NavigationBarItem(
                             selected = false,
-                            onClick = {
-                                navController.navigate(route = Report)
-                            },
+                            onClick = onClickReport,
                             icon = {
                                 Icon(
                                     Icons.Default.QueryStats,
@@ -123,9 +121,7 @@ fun HomeScreen(
                         )
                         NavigationBarItem(
                             selected = false,
-                            onClick = {
-                                navController.navigate(route = Settings)
-                            },
+                            onClick = onClickSettings,
                             icon = {
                                 Icon(
                                     Icons.Default.Settings,
@@ -145,8 +141,9 @@ fun HomeScreen(
             HomeScreenContent(
                 modifier = Modifier.padding(contentPadding),
                 works = works.value,
-                navController = navController,
-                tracks = homeScreenViewModel.tracks.collectAsState().value
+                tracks = homeScreenViewModel.tracks.collectAsState().value,
+                onClickOnWork = onClickWork,
+                onClickOnTrack = onClickTrack
             )
         }
         if (fabMenuExpanded.value) {
@@ -188,7 +185,7 @@ fun HomeScreen(
                 FloatingActionButtonMenuItem(
                     onClick = {
                         homeScreenViewModel.shrinkFabMenu()
-                        navController.navigate(New())
+                        onClickNewWork()
                     },
                     icon = {
                         Icon(
@@ -205,7 +202,7 @@ fun HomeScreen(
                     onClick = {
                         if (works.value != null && works.value!!.isNotEmpty()) {
                             homeScreenViewModel.shrinkFabMenu()
-                            navController.navigate(Track())
+                            onClickNewTrack()
                         } else {
                             homeScreenViewModel.shrinkFabMenu()
                             CoroutineScope(Dispatchers.Main).launch {
@@ -241,9 +238,10 @@ fun HomeScreen(
 fun HomeScreenContent(
     modifier: Modifier = Modifier,
     works: List<Work>?,
-    navController: NavHostController,
-    tracks: List<TrackWithWork>?
-) {
+    tracks: List<TrackWithWork>?,
+    onClickOnWork: (Int) -> Unit,
+    onClickOnTrack: (Int) -> Unit
+    ) {
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn {
             item {
@@ -297,7 +295,7 @@ fun HomeScreenContent(
                         modifier = Modifier
                             .clickable(
                                 onClick = {
-                                    navController.navigate(New(elem.id))
+                                    onClickOnWork(elem.id)
                                 }
                             )
                             .animateItem(
@@ -343,7 +341,7 @@ fun HomeScreenContent(
                 items(tracks) { track ->
                     TrackListItem(
                         track = track, onClick = {
-                            navController.navigate(Track(track.id))
+                            onClickOnTrack(track.id)
                         }, modifier = Modifier.animateItem(
                             fadeInSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,

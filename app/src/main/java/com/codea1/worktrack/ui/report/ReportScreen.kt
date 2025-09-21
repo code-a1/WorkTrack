@@ -48,20 +48,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import com.codea1.worktrack.AppCommonsUtils
 import com.codea1.worktrack.AppTopBar
 import com.codea1.worktrack.R
 import com.codea1.worktrack.ui.home.TrackListItem
-import com.codea1.worktrack.ui.navigation.Home
-import com.codea1.worktrack.ui.navigation.Settings
-import com.codea1.worktrack.ui.navigation.Track
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
 
 @Composable
-fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+fun ReportScreen(
+    modifier: Modifier = Modifier,
+    onClickHome: () -> Unit,
+    onClickSettings: () -> Unit,
+    onClickTrack: (Int) -> Unit
+) {
     Box {
         Scaffold(
             modifier = modifier,
@@ -70,9 +70,7 @@ fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController
                     NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
                         NavigationBarItem(
                             selected = false,
-                            onClick = {
-                                navController.navigate(route = Home)
-                            },
+                            onClick = onClickHome,
                             icon = {
                                 Icon(
                                     Icons.Default.Home,
@@ -94,9 +92,7 @@ fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController
                         )
                         NavigationBarItem(
                             selected = false,
-                            onClick = {
-                                navController.navigate(route = Settings)
-                            },
+                            onClick = onClickSettings,
                             icon = {
                                 Icon(
                                     Icons.Default.Settings,
@@ -112,9 +108,7 @@ fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController
                 AppTopBar()
             }
         ) { contentPadding ->
-            ReportScreenContent(Modifier.padding(contentPadding), onClickTrackID = { id ->
-                navController.navigate(Track(id))
-            })
+            ReportScreenContent(Modifier.padding(contentPadding), onClickTrackID = onClickTrack)
         }
     }
 }
@@ -122,7 +116,7 @@ fun ReportScreen(modifier: Modifier = Modifier, navController: NavHostController
 @Composable
 @Preview
 fun ReportScreenPreview() {
-    ReportScreen(Modifier, rememberNavController())
+    ReportScreen(Modifier, onClickHome = {}, onClickSettings = {}, onClickTrack = {})
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
