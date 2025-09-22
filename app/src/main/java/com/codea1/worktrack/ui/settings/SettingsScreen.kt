@@ -303,7 +303,7 @@ fun SettingsScreenContent(
                             .padding(start = 16.dp, end = 16.dp, top = 32.dp)
                     )
                     Text(
-                        text = "Privacy Policy",
+                        text = stringResource(R.string.privacy_policy),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -315,14 +315,14 @@ fun SettingsScreenContent(
                     Row {
                         Text(
                             buildAnnotatedString {
-                                append("The icon of the app is provided under the ")
+                                append(stringResource(R.string.the_icon_of_the_app_is_provided_under_the) + " ")
                                 withLink(
                                     LinkAnnotation.Url(
                                         "https://www.apache.org/licenses/LICENSE-2.0.txt",
                                         TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary))
                                     )
                                 ) {
-                                    append("Apache License Version 2.0")
+                                    append(stringResource(R.string.apache_license_version_2_0))
                                 }
                             },
                             textAlign = TextAlign.Center,

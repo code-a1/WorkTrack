@@ -63,7 +63,7 @@
     <string name="crashlytics_option_title">Send crash reports</string>
     <string name="general_settings_section">General settings</string>
     <string name="view_the_project_on_github_title">View the project on GitHub</string>
-    <string name="view_the_project_on_github_description">View the project\'s source code and, if you like, leave a star to support us!</string>
+    <string name="view_the_project_on_github_description">View the project\'s source code and, if you like, leave a star to support us!\nIf you have found a problem in the app, you can open an Issue or a Pull Request directly on GitHub</string>
     <string name="default_work_title">Default work</string>
     <string name="default_work_description">Select the default work to be used when creating new recordings</string>
     <string name="other_settings_section">Other</string>
@@ -77,4 +77,6 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="crash_reports_onboarding">Data from crash reports is collected by default to help us improve the app. You can change this in the app\'s settings.</string>
     <string name="get_started">Get Started</string>
+    <string name="the_icon_of_the_app_is_provided_under_the">The icon of the app is provided under the</string>
+    <string name="apache_license_version_2_0">Apache License Version 2.0</string>
 </resources>

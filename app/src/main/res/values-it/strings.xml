@@ -64,7 +64,7 @@
     <string name="crashlytics_option_title">Invia rapporti sugli arresti anomali</string>
     <string name="general_settings_section">Impostazioni generali</string>
     <string name="view_the_project_on_github_title">Visualizza il progetto su GitHub</string>
-    <string name="view_the_project_on_github_description">Visualizza il codice sorgente del progetto e, se ti va, lascia una stella per supportarci!</string>
+    <string name="view_the_project_on_github_description">Visualizza il codice sorgente del progetto e, se ti va, lascia una stella per supportarci!\nSe hai trovato un problema nell\'app puoi aprire un Issue o una Pull Request direttamente su GitHub</string>
     <string name="default_work_title">Lavoro predefinito</string>
     <string name="default_work_description">Seleziona il lavoro predefinito da utilizzare quando vengono create nuove registrazioni</string>
     <string name="other_settings_section">Altro</string>
@@ -78,4 +78,6 @@
     <string name="privacy_policy">Politica sulla Privacy</string>
     <string name="crash_reports_onboarding">I dati dei crash report sono raccolti per impostazione predefinita per aiutarci a migliorare l\'app. È possibile modificare questa opzione nelle impostazioni dell\'app.</string>
     <string name="get_started">Inizia</string>
+    <string name="the_icon_of_the_app_is_provided_under_the">L\'icona dell\'app è fornita sotto la</string>
+    <string name="apache_license_version_2_0">Licenza Apache Versione 2.0</string>
 </resources>
