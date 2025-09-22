@@ -12,6 +12,8 @@ Are you looking for someting _simple, ad-free and open-source_?
 
 > ⭐ Do you like the app? Support the project giving this repository a star!
 
+> 💬 Consider also [joining our Telegram community](https://t.me/+0hJU--2Iv90wNDg0)
+
 ## Available languages
 🗣️ The app is available in the following languages:
 - 🇬🇧 English
