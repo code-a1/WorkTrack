@@ -19,7 +19,7 @@ navigationCompose = "2.9.4"
 roomCompiler = "2.8.0"
 roomKtx = "2.8.0"
 roomRuntimeVersion = "2.8.0"
-roomTesting = "2.8.0"
+roomTesting = "2.8.3"
 room = { id = "androidx.room", version.ref = "room" }
 appcompat = "1.7.1"
 
