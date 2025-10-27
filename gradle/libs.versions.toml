@@ -17,7 +17,7 @@ composeBom = "2025.09.00"
 material3Android = "1.5.0-alpha04"
 navigationCompose = "2.9.4"
 roomCompiler = "2.8.0"
-roomKtx = "2.8.0"
+roomKtx = "2.8.3"
 roomRuntimeVersion = "2.8.0"
 roomTesting = "2.8.0"
 room = { id = "androidx.room", version.ref = "room" }
